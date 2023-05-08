@@ -1,0 +1,51 @@
+In Diddy, shifts of finite type and cellular automata can be defined using first order (FO) logical formulas.
+This page described their syntax and semantics.
+
+### Variables
+
+The variables of FO formulas can be any alphabetic words.
+They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbols of the alphabet, or truth values.
+
+### Addressing
+
+The construct `x.y` has several related but distinct meanings depending on the types of `x` and `y`.
+* If `x` is a cell **(x1, x2, ..., xd)**, then `y` must be a representative node **r**, and `x.y` refers to the node **(x1, x2, ..., xd, r)**.
+* If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd, r)** in the same cell as `x`.
+* If `x` is a node and `y` is the label of an edge whose source is `x`, then `x.y` is the target node of that edge.
+
+### Node properties
+
+The construct `x = y` also depends on the types of `x` and `y`.
+If both are symbols of the alphabet, then `x = y` means that they are the same symbol.
+If either is a node, it is replaced by the symbol it contains.
+Thus, if `x` is a node and `a` a symbol, `x = a` means that node `x` has the symbol `a`, and if `y` is another node, then `x = y` means that they have the same symbol (but may be distinct nodes).
+
+The construct `x @ y` means that the nodes `x` and `y` are equal, i.e. the same node.
+
+The construct `x ~ y` means that the nodes `x` and `y` are adjacent, i.e. connected by a single edge.
+
+The variants `x != y`, `x !@ y` and `x !~ y` are logical negations of the above.
+
+### Logical connectives
+
+Diddy supports the following logical connectives, listed in order of precedence:
+* Negation: `! p` is true iff `p` is false.
+* Conjunction: `p & q` is true iff both `p` and `q` are true.
+* Disjunction: `p | q` is true iff `p` or `q` is true.
+* Equivalence: `p <-> q` is true iff `p` and `q` are both true or both false.
+* Implication: `p -> q` is true iff `p` is false or `q` is true.
+
+Parentheses `()` can be used for grouping.
+
+### Quantification
+
+Diddy has four kinds of logical quantifiers: existential and universal node quantifiers `E` and `A`, and existential and universal cell quantifiers `EC` and `AC`.
+The scope of a quantifier extends as far to the right as possible: to the end of the formula or up to a right parenthesis that matches to the left of the quantifier.
+
+Every FO formula used in a command must begin with an unrestricted universal quantifier.
+For example, if `A x p` is used to define an SFT, then the local rule specifies that `p` should hold whenever `x` is substituted by any node of the topology.
+
+Other quantifiers must be _restricted_.
+The syntax for a restricted existential node quantifier is `E x [n1 r1 ... nk rk] p`, where `x` is a new node variable, each `ni` is an existing node variable, each `ri` is a positive integer, and `p` an FO formula.
+The semantics is that `x` is quantified over the union of the closed radius-`ri` balls of the nodes `ni` (with respect to the path metric of the topology), which is a finite set.
+The universal node quantifier has the analogous semantics.
