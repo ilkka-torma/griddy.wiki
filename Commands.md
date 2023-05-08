@@ -24,7 +24,7 @@ The representative edges can be given labels, which are copied to the respective
 One also needs to specify the _alphabet_, which is a finite set of colors.
 Diddy objects are classes of colorings of the nodes of the topology, or transformations of such colorings.
 
-### `%alphabet`
+***
 
 ```
 %alphabet a1 a2 ... an
@@ -32,7 +32,7 @@ Diddy objects are classes of colorings of the nodes of the topology, or transfor
 specifies the alphabet.
 Each color can be an integer or a string of alphanumeric characters and underscores.
 
-### `%set_weights`
+***
 
 ```
 %set_weights a1 w1; a2 w2; ... an wn
@@ -43,14 +43,14 @@ If each symbol is an integer, its default weight is itself.
 
 The weights are used only by the density-related commands.
 
-### `%dim`
+***
 
 ```
 %dim d
 ```
 specifies the dimension, which must be a positive integer.
 
-### `%nodes`
+***
 
 ```
 %nodes r1 r2 ... rk
@@ -58,7 +58,7 @@ specifies the dimension, which must be a positive integer.
 specifies the set of representative nodes.
 Each node can be an integer or a string of alphanumeric characters and underscores.
 
-### `%topology`
+***
 
 ```
 %topology e1; e2; ... em
@@ -84,7 +84,7 @@ where `keyword` is one of:
 
 Diddy supports the definition of _subshifts of finite type_ (SFTs) and _cellular automata_ (CA) on full shifts.
 
-### `%sft`
+***
 
 ```
 %sft name formula
@@ -104,7 +104,7 @@ Each pattern is given as a whitespace-delimited list of specifications of the fo
 which defines that the pattern contains symbol `a` at node `(x1, ..., xd, r)`.
 A first order formula for the SFT is also automatically deduced.
 
-### `%compute_forbidden_patterns`
+***
 
 ```
 %compute_forbidden_patterns name radius
@@ -113,11 +113,7 @@ computes a set of forbidden patterns for the SFT `name` and stores them for late
 The number `radius` specifies the size of the domain where we look for the patterns; it should be large enough to contain every variable of the FO formula of the SFT.
 Choosing a large radius increases the time and memory usage, but may result in a smaller set of forbidden patterns.
 
-### `%wang`
-
-This command is used to define a set of Wang tiles.
-
-### `%CA`
+***
 
 ```
 %CA name t1; t2; ... tn
@@ -132,7 +128,7 @@ It should begin with an unrestricted universal quantifier.
 For each node, all but one symbol should be given a formula.
 It is the user's responsibility to make sure that the transitions do not overlap.
 
-### `%compose_CA`
+***
 
 ```
 %compose_CA name ca1 ca2 ... can
@@ -141,21 +137,19 @@ defines a cellular automaton with the given name as a composition of other cellu
 
 ## Basic properties of objects
 
-### `%show_parsed`
-
 ```
 %show_parsed name
 ```
 displays the parsed first order formula of the SFT `name`.
 
-### `%show_formula`
+***
 
 ```
 %show_formula name
 ```
 displays the compiled first order formula of the SFT `name`.
 
-### `%show_forbidden_patterns`
+***
 
 ```
 %show_forbidden_patterns name
@@ -164,15 +158,13 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 
 ## Comparing objects
 
-### `%equal`
-
 ```
 %equal name1 name2
 ```
 checks whether the given SFTs or cellular automata are equal.
 On SFTs, this is a partial operation that is not guaranteed to terminate.
 
-### `%contains`
+***
 
 ```
 %contain name1 name2
@@ -180,21 +172,21 @@ On SFTs, this is a partial operation that is not guaranteed to terminate.
 checks whether one SFT contains another, and displays a separating periodic configuration if it does not.
 This is a partial operation that is not guaranteed to terminate.
 
-### `%compare_sft_pairs`
+***
 
 ```
 %compare_sft_pairs
 ```
 compares all pairs of previously defined SFTs for containment and displays the results.
 
-### `%compare_sft_pairs_equality`
+***
 
 ```
 %compare_sft_pairs_equality
 ```
 compares all pairs of previously defined SFTs for equality and displays the results.
 
-### `%compute_CA_ball`
+***
 
 ```
 %compute_CA_ball radius outfile ca1 ca2 ... can
@@ -203,8 +195,6 @@ computes all compositions of length at most `radius` of the given list of cellul
 It displays the number of distinct compositions of each length, and writes the equality relations into `outfile`.
 
 ## Analysis of dynamical properties
-
-### `%minimum_density`
 
 ```
 %minimum_density name p1 p2 ... p(d-1)
@@ -220,7 +210,7 @@ This command accepts the following optional arguments:
 * `@verbose` prints additional information along the computation.
 * `print_freq_pop = n` and `print_freq_cyc = n` control the frequency of printing info if `@verbose` is used.
 
-### `%density_lower_bound`
+***
 
 ```
 %density_lower_bound name v1 v2 ... vn; c1 c2 ... cm
@@ -235,7 +225,7 @@ This command accepts the following optional arguments:
 * `@verbose` prints additional information along the computation.
 * `print_freq = n` controls the frequency of printing info if `@verbose` is used.
 
-### `%entropy_uppoer_bound`
+***
 
 ```
 %entropy_upper_bound name s1 s2 ... sd
@@ -245,7 +235,7 @@ computes an upper bound for the topological entropy of SFT `name` by counting lo
 This command accepts the following optional arguments:
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 
-### `%entropy_lower_bound`
+***
 
 ```
 %entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
@@ -260,7 +250,7 @@ The arrow keys can be used to pan the pattern, **a** and **z** zoom, and **s** a
 The left mouse button is used to set the symbol of a node, which in turn is specified by the number keys: **1** and **2** for the first two symbols of the alphabet, **9** for unused, and **0** for unknown.
 The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes that result in a locally valid pattern.
 
-### `%tiler`
+***
 
 ```
 %tiler name
@@ -268,14 +258,14 @@ The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes t
 starts the visualizer in a new window.
 Execution of the script resumes when the user closes the window.
 
-### `%tile_box`
+***
 
 ```
 %tile_box name side
 ```
 attempts to tile a **side^d**-shaped box with periodic boundary conditions.
 
-### `%keep_tiling`
+***
 
 ```
 %keep_tiling name
