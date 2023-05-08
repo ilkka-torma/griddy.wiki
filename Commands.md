@@ -89,7 +89,7 @@ Diddy supports the definition of _subshifts of finite type_ (SFTs) and _cellular
 ```
 %sft name formula
 ```
-defines an SFT with the given name that contains all colorings that satisfy the given first order formula.
+defines an SFT with the given name that contains all colorings that satisfy the given [first order formula](../First-order-formulas).
 The formula must begin with an unrestricted universal quantifier.
 
 ```
@@ -127,10 +127,10 @@ Each transition `ti` has the form
 ```
 r a formula
 ```
-where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a first order formula specifying the condition for the node `r` to assume the symbol `a` on the next time step.
+where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a [first order formula](../First-order-formulas) specifying the condition for the node `r` to assume the symbol `a` on the next time step.
 It should begin with an unrestricted universal quantifier.
 For each node, all but one symbol should be given a formula.
-It is the user's responsibility to make sure that the formulas do not overlap.
+It is the user's responsibility to make sure that the transitions do not overlap.
 
 ### `%compose_CA`
 
@@ -210,6 +210,7 @@ It displays the number of distinct compositions of each length, and writes the e
 %minimum_density name p1 p2 ... p(d-1)
 ```
 computes the minimum density of the SFT `name` restricted to configurations that are `pi`-periodic for each `i`, and displays a minimum-density configuration as well.
+The SFT should have forbidden patterns.
 The given period vectors should span a **(d-1)**-dimensional subspace of **R^d**.
 
 This command accepts the following optional arguments:
