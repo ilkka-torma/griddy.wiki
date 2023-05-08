@@ -49,3 +49,9 @@ Other quantifiers must be _restricted_.
 The syntax for a restricted existential node quantifier is `E x [n1 r1 ... nk rk] p`, where `x` is a new node variable, each `ni` is an existing node variable, each `ri` is a positive integer, and `p` an FO formula.
 The semantics is that `x` is quantified over the union of the closed radius-`ri` balls of the nodes `ni` (with respect to the path metric of the topology), which is a finite set.
 The universal node quantifier has the analogous semantics.
+
+### Local definitions
+
+The construct `let f a1 a2 ... an := p in q` is a local definition of an auxiliary predicate `f`.
+The formula is true if `q` is true after the following operation: for each occurrence of `f x1 x2 ... xn` in `q`, replace each `ai` in formula `f` with the corresponding value `xi`, and then replace the occurrence in `q` with the result.
+The formula `p` can refer to any variables whose scope includes the local definition.
