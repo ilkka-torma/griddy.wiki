@@ -1,6 +1,16 @@
 A Diddy script file consists of a series of _commands_.
 Each command is prefixed by the symbol `%`.
 In general, whitespace is not significant except for separating tokens, so commands can span multiple lines.
+The string `--` starts a comment that extends to the end of the line.
+
+### Optional arguments
+
+Some commands can take _optional arguments_ and _flags_ in addition to their positional arguments.
+They can be inserted before or after any positional argument.
+
+A flag is prefixed by `@`.
+For example, many commands support the `@verbose` flag, which tells the command to print additional information.
+An optional argument is given as `name = value`.
 
 ## Environment setup
 
@@ -69,3 +79,41 @@ where `keyword` is one of:
 * `king` or `kinggrid` for the two-dimensional king grid with representative node `0` and edge labels `E`, `NE`, `N`, `NW`, `W`, `SW`, `S` and `SE`;
 * `triangle` or `trianglegrid` for the two-dimensional triangular grid with representative node `0` and edge labels `E`, `NE`, `N`, `W`, `SW` and `S`; and
 * `hex` or `hexgrid` for the two-dimensional hexagonal grid with representative nodes `0` and `1` and edge labels `up`, `dn`, `lt`, `rt`.
+
+## Defining objects
+
+Diddy supports the definition of _subshifts of finite type_ (SFTs) and _cellular automata_ (CA) on full shifts.
+
+### `%sft`
+
+```
+%sft name formula
+```
+defines an SFT with the given name that contains all colorings that satisfy the given first order formula.
+The formula must begin with an unrestricted universal quantifier.
+
+```
+%sft name p1; p2; ... pn
+```
+defines an SFT with the given name defined by forbidding the local patterns `pi`.
+The SFT is the set of colorings in which none of the patterns `pi` occur anywhere (translated by any integer vector).
+Each pattern is given as a whitespace-delimited list of specifications of the form
+```
+(x1, ..., xd, r) : aj
+```
+which defines that the pattern contains symbol `a` at node `(x1, ..., xd, r)`.
+A first order formula for the SFT is also automatically deduced.
+
+### `%compute_forbidden_patterns`
+
+```
+%compute_forbidden_patterns name radius
+```
+computes a set of forbidden patterns for the SFT `name` and stores them for later use.
+The number `radius` specifies the size of the domain where we look for the patterns; it should be large enough to contain every variable of the FO formula of the SFT.
+Choosing a large radius increases the time and memory usage, but may result in a smaller set of forbidden patterns.
+
+### `%wang`
+
+```
+%wang name 
