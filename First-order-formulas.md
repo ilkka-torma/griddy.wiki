@@ -54,4 +54,5 @@ The universal node quantifier has the analogous semantics.
 
 The construct `let f a1 a2 ... an := p in q` is a local definition of an auxiliary predicate `f`.
 The formula is true if `q` is true after the following operation: for each occurrence of `f x1 x2 ... xn` in `q`, replace each `ai` in formula `f` with the corresponding value `xi`, and then replace the occurrence in `q` with the result.
+The items `xi` can be variables, literal symbols or entire subformulas (in which case the local variable `ai` holds its truth value).
 The formula `p` can refer to any variables whose scope includes the local definition.
