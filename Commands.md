@@ -115,5 +115,168 @@ Choosing a large radius increases the time and memory usage, but may result in a
 
 ### `%wang`
 
+This command is used to define a set of Wang tiles.
+
+### `%CA`
+
 ```
-%wang name 
+%CA name t1; t2; ... tn
+```
+specifies a cellular automaton with a given name on the full shift as a list of transitions.
+Each transition `ti` has the form
+```
+r a formula
+```
+where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a first order formula specifying the condition for the node `r` to assume the symbol `a` on the next time step.
+It should begin with an unrestricted universal quantifier.
+For each node, all but one symbol should be given a formula.
+It is the user's responsibility to make sure that the formulas do not overlap.
+
+### `%compose_CA`
+
+```
+%compose_CA name ca1 ca2 ... can
+```
+defines a cellular automaton with the given name as a composition of other cellular automata.
+
+## Basic properties of objects
+
+### `%show_parsed`
+
+```
+%show_parsed name
+```
+displays the parsed first order formula of the SFT `name`.
+
+### `%show_formula`
+
+```
+%show_formula name
+```
+displays the compiled first order formula of the SFT `name`.
+
+### `%show_forbidden_patterns`
+
+```
+%show_forbidden_patterns name
+```
+displays the list of forbidden patterns of the SFT `name`, if one has been defined or computed.
+
+## Comparing objects
+
+### `%equal`
+
+```
+%equal name1 name2
+```
+checks whether the given SFTs or cellular automata are equal.
+On SFTs, this is a partial operation that is not guaranteed to terminate.
+
+### `%contains`
+
+```
+%contain name1 name2
+```
+checks whether one SFT contains another, and displays a separating periodic configuration if it does not.
+This is a partial operation that is not guaranteed to terminate.
+
+### `%compare_sft_pairs`
+
+```
+%compare_sft_pairs
+```
+compares all pairs of previously defined SFTs for containment and displays the results.
+
+### `%compare_sft_pairs_equality`
+
+```
+%compare_sft_pairs_equality
+```
+compares all pairs of previously defined SFTs for equality and displays the results.
+
+### `%compute_CA_ball`
+
+```
+%compute_CA_ball radius outfile ca1 ca2 ... can
+```
+computes all compositions of length at most `radius` of the given list of cellular automata, and checks which of them are equal.
+It displays the number of distinct compositions of each length, and writes the equality relations into `outfile`.
+
+## Analysis of dynamical properties
+
+### `%minimum_density`
+
+```
+%minimum_density name p1 p2 ... p(d-1)
+```
+computes the minimum density of the SFT `name` restricted to configurations that are `pi`-periodic for each `i`, and displays a minimum-density configuration as well.
+The given period vectors should span a **(d-1)**-dimensional subspace of **R^d**.
+
+This command accepts the following optional arguments:
+* `threads = k` runs the computation on `k` threads.
+* `chunk_size = c` specifies the number of data items sent to/from the threads at a time.
+* `mode = M` uses computation mode `M`. The supported modes are `Q` (uses **O(n^2)** space), `S` (uses **O(n^(3/2))** space), and `L` (uses **O(n)** space, but does not display the configuration). The **n** here is the size of an intermediate finite automaton, which is somewhat difficult to predict.
+* `@verbose` prints additional information along the computation.
+* `print_freq_pop = n` and `print_freq_cyc = n` control the frequency of printing info if `@verbose` is used.
+
+### `%density_lower_bound`
+
+```
+%density_lower_bound name v1 v2 ... vn; c1 c2 ... cm
+```
+computes a lower bound for the density of a configuration in the SFT `name`.
+It performs an automated discharging argument, in which charge is transferred along the vectors `vi` based on the contents of the neighborhood `{c1, c2, ..., cm}`.
+The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology.
+
+This command accepts the following optional arguments:
+* `@show_rules` displays the computed discharging rules at the end of the computation.
+* `radius = r` uses an additional radius to determine the validity of local patterns.
+* `@verbose` prints additional information along the computation.
+* `print_freq = n` controls the frequency of printing info if `@verbose` is used.
+
+### `%entropy_uppoer_bound`
+
+```
+%entropy_upper_bound name s1 s2 ... sd
+```
+computes an upper bound for the topological entropy of SFT `name` by counting locally valid patterns of shape **s1 × s2 × ... × sd**.
+
+This command accepts the following optional arguments:
+* `radius = r` uses an additional radius to determine the validity of local patterns.
+
+### `%entropy_lower_bound`
+
+```
+%entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
+```
+computes a lower bound for the topological entropy of the SFT `name` by gluing patterns of shape **p1·s1 × p2·s2 × ... × pd·sd** into a periodic configuration of periods **p1 × p2 × ... × pd**.
+
+## Visualization
+
+Diddy includes a visualization tool for locally valid patterns in SFTs.
+It uses the Pygame library.
+The arrow keys can be used to pan the pattern, **a** and **z** zoom, and **s** and **x** change the size of the nodes.
+The left mouse button is used to set the symbol of a node, which in turn is specified by the number keys: **1** and **2** for the first two symbols of the alphabet, **9** for unused, and **0** for unknown.
+The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes that result in a locally valid pattern.
+
+### `%tiler`
+
+```
+%tiler name
+```
+starts the visualizer in a new window.
+Execution of the script resumes when the user closes the window.
+
+### `%tile_box`
+
+```
+%tile_box name side
+```
+attempts to tile a **side^d**-shaped box with periodic boundary conditions.
+
+### `%keep_tiling`
+
+```
+%keep_tiling name
+```
+attempts to tile **side^d**-shaped boxes with periodic boundary conditions for successively larger values of **side**.
