@@ -2,6 +2,7 @@
 
 Diddy can be installed by simply cloning this repository.
 You will also need the following Python libraries, which can be installed via Pip.
+* [Parsy](https://pypi.org/project/parsy/)
 * [PuLP](https://pypi.org/project/PuLP/)
 * [Python-sat](https://pypi.org/project/python-sat/)
 * [Pygame](https://pypi.org/project/pygame/) (if you wish to run the visualizer)
