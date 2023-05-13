@@ -35,7 +35,7 @@ Each color can be an integer or a string of alphanumeric characters and undersco
 ***
 
 ```
-%set_weights a1 w1; a2 w2; ... an wn
+%set_weights a1:w1 a2:w2 ... an:wn
 ```
 specifies the weight of each symbol of the alphabet.
 The weights can be arbitrary rational numbers.
@@ -66,7 +66,7 @@ Each node can be an integer or a string of alphanumeric characters and underscor
 specifies the representative edges of the topology.
 Each edge `ei` is specified as
 ```
-label : (0, ..., 0, ri) (x1, ..., xd, rj)
+label (0, ..., 0, ri) (x1, ..., xd, rj)
 ```
 where `label` is an alphanumeric label, the `xi` are integers, and `ri` and `rj` are representative nodes.
 
@@ -164,6 +164,10 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 checks whether the given SFTs or cellular automata are equal.
 On SFTs, this is a partial operation that is not guaranteed to terminate.
 
+This command accepts the following optional arguments:
+* `method = M` specifies the class of configurations used to separate SFTs. The default is `periodic`, but `recognizable` (eventually periodic in each cardinal direction) is also supported.
+* `expect = x` is used in internal tests to verify the correct return value.
+
 ***
 
 ```
@@ -172,6 +176,8 @@ On SFTs, this is a partial operation that is not guaranteed to terminate.
 checks whether one SFT contains another, and displays a separating periodic configuration if it does not.
 This is a partial operation that is not guaranteed to terminate.
 
+This command accepts the same optional arguments as `%equal`.
+
 ***
 
 ```
@@ -179,12 +185,18 @@ This is a partial operation that is not guaranteed to terminate.
 ```
 compares all pairs of previously defined SFTs for containment and displays the results.
 
+This command accepts the following optional arguments:
+* `method = M`, used as in `%equal`.
+
 ***
 
 ```
 %compare_sft_pairs_equality
 ```
 compares all pairs of previously defined SFTs for equality and displays the results.
+
+This command accepts the following optional arguments:
+* `method = M`, used as in `%equal`.
 
 ***
 
@@ -209,6 +221,7 @@ This command accepts the following optional arguments:
 * `mode = M` uses computation mode `M`. The supported modes are `Q` (uses **O(n^2)** space), `S` (uses **O(n^(3/2))** space), and `L` (uses **O(n)** space, but does not display the configuration). The **n** here is the size of an intermediate finite automaton, which is somewhat difficult to predict.
 * `@verbose` prints additional information along the computation.
 * `print_freq_pop = n` and `print_freq_cyc = n` control the frequency of printing info if `@verbose` is used.
+* `expect = x`, used for internal testing.
 
 ***
 
@@ -224,6 +237,7 @@ This command accepts the following optional arguments:
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 * `@verbose` prints additional information along the computation.
 * `print_freq = n` controls the frequency of printing info if `@verbose` is used.
+* `expect = x`, used for internal testing.
 
 ***
 
