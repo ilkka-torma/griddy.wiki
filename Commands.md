@@ -17,6 +17,8 @@ An optional argument is given as `name = value`.
 All Diddy objects live on top of an infinite directed multigraph called the _topology_.
 To specify the nodes of the topology, one gives a _dimension_ **d ≥ 1**, a finite set **R = {r1, ..., rk}** of _representative nodes_.
 The nodes of the topology are **d+1**-tuples whose first **d** items are integers and the last one is from **R**.
+For a fixed integer vector **(v1, ..., vd)**, the set of all nodes of the form **(v1, ..., vd, r)** for **r ∈ R** is called a _cell_.
+
 The edges of the topology are specified by a set of _representative edges_ of the form **(0, ..., 0, ri) → (x1, ..., xd, rj)**.
 This will induce an edge **(y1, ..., yd, ri) → (y1+x1, ..., yd+xd, rj)** in the topology for all integer vectors **(y1, ..., yd)**.
 The representative edges can be given labels, which are copied to the respective edges of the topology.
