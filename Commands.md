@@ -104,6 +104,9 @@ Each pattern is given as a whitespace-delimited list of specifications of the fo
 which defines that the pattern contains symbol `a` at node `(x1, ..., xd, r)`.
 A first order formula for the SFT is also automatically deduced.
 
+This command accepts the following optional arguments:
+* `onesided = [d1 ... dk]` sets the given dimensions as _one-sided_. This means that the set of cells is **M1 × M2 × ... × Md**, where each **Mi** is the natural numbers **N** if **i** is one of the listed dimensions, and the integers **Z** if not.
+
 ***
 
 ```
