@@ -140,6 +140,19 @@ It is the user's responsibility to make sure that the transitions do not overlap
 ```
 defines a cellular automaton with the given name as a composition of other cellular automata.
 
+***
+
+```
+%spacetime_diagram ca name
+```
+computes the SFT consisting of spacetime diagrams of the CA `ca` and gives it the label `name`.
+By default, if the CA is **d**-dimensional, the diagram SFT is **(d+1)**-dimensional, and the "time axis" is the last axis and one-sided.
+The representative nodes retain their names.
+
+This command accepts the following optional arguments:
+* `time_axis = i` specifies that the time axis is inserted right after dimension **i** of the CA.
+* `@twosided` specifies that the time axis should be two-sided.
+
 ## Basic properties of objects
 
 ```
