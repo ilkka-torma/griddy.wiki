@@ -24,6 +24,10 @@ The construct `x @ y` means that the nodes `x` and `y` are equal, i.e. the same 
 
 The construct `x ~ y` means that the nodes `x` and `y` are adjacent, i.e. connected by a single edge.
 
+The construct `x ~^a1-b1,a2-b2,...an-bn y` means that the graph distance of nodes `x` and `y` is within one of the ranges `ai,ai+1,...,bi`.
+A singleton range `ai-ai` can be replaced by `ai`, and `ai-` denotes an infinite range `ai,ai+1,...`.
+For example, the condition that the distance between `x` and `y` is either zero or at least 3 can be expressed as `x ~^0,3- y`.
+
 The variants `x != y`, `x !@ y` and `x !~ y` are logical negations of the above.
 
 ### Logical connectives
