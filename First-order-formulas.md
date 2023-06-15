@@ -10,8 +10,9 @@ They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbo
 
 The construct `x.y` has several related but distinct meanings depending on the types of `x` and `y`.
 * If `x` is a cell **(x1, x2, ..., xd)**, then `y` must be a representative node **r**, and `x.y` refers to the node **(x1, x2, ..., xd, r)**.
-* If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd, r)** in the same cell as `x`.
+* If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd, r)** in the same cell as `x`. This syntax can be used only if the nodes have no tracks.
 * If `x` is a node and `y` is the label of an edge whose source is `x`, then `x.y` is the target node of that edge.
+* If `x` is a node, then `x._` is the cell containing it.
 
 ### Node properties
 
@@ -60,3 +61,21 @@ The construct `let f a1 a2 ... an := p in q` is a local definition of an auxilia
 The formula is true if `q` is true after the following operation: for each occurrence of `f x1 x2 ... xn` in `q`, replace each `ai` in formula `f` with the corresponding value `xi`, and then replace the occurrence in `q` with the result.
 The items `xi` can be variables, literal symbols or entire subformulas (in which case the local variable `ai` holds its truth value).
 The formula `p` can refer to any variables whose scope includes the local definition.
+
+### Numbers
+
+Diddy supports counting, basic integer arithmetic and numeric comparison.
+A _numeric formula_ is a formula that evaluates to an integer instead of a truth value.
+An integer literal is a numeric formula, and `dist a b` is a numeric formula evaluating to the graph distance between the nodes `a` and `b`.
+
+The construct `#[F1 F2 ... Fn]`, where each `Fi` is a formula, counts the number of true formulas in the list.
+For example, `#[a=1 b=1 c=1 d=1]` counts the number of nodes among `a b c d` that have the symbol `1`.
+The _counting quantifier_ `#x[...] F` counts the number of choices for the node `x` in the specified set for which the formula `F` is true.
+The syntax for the restriction is the same as with the logical quantifiers.
+
+Numeric variables can be defined locally with `letnum n := NF in LF`.
+Here, the value of the numeric formula `NF` is assigned to `n`, which is accessible in the logical formula `LF`.
+
+If `k` and `n` are numeric formulas, then so are `k + n` and `k * n` with the obvious semantics, as is `abs k`, the absolute value of `k`.
+
+Numerical formulas can be compared using `==` for equality, `/=` for inequality, and `<=`, `<`, `>=`, `>` for ordering.
