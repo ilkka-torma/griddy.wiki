@@ -72,6 +72,8 @@ The construct `#[F1 F2 ... Fn]`, where each `Fi` is a formula, counts the number
 For example, `#[a=1 b=1 c=1 d=1]` counts the number of nodes among `a b c d` that have the symbol `1`.
 The _counting quantifier_ `#x[...] F` counts the number of choices for the node `x` in the specified set for which the formula `F` is true.
 The syntax for the restriction is the same as with the logical quantifiers.
+If `n` is a node, then `#n` is the number corresponding to a symbol at that node.
+It also forces the symbol to actually be a number; for example, if the alphabet of `n` is `0 1 3 a b`, then using `#n` restricts it to the subset `0 1 3`.
 
 Numeric variables can be defined locally with `letnum n := NF in LF`.
 Here, the value of the numeric formula `NF` is assigned to `n`, which is accessible in the logical formula `LF`.
