@@ -34,6 +34,15 @@ Diddy objects are classes of colorings of the nodes of the topology, or transfor
 specifies the alphabet.
 Each color can be an integer or a string of alphanumeric characters and underscores.
 
+Distinct nodes can be given their own alphabets:
+```
+%alphabet {n1:[a11 a12 ... a1k_1] ... np:[ap1 ap2 ... apk_p]}
+```
+specifies that each node `ni` has the alphabet `ai1 ai2 ... aik_i`.
+
+This command accepts the following optional arguments:
+* `default=[a1 ... an]` gives a default alphabet to all nodes not listed in the main argument.
+
 ***
 
 ```
@@ -60,6 +69,19 @@ specifies the dimension, which must be a positive integer.
 specifies the set of representative nodes.
 Each node can be an integer or a string of alphanumeric characters and underscores.
 
+The nodes can also be defined as the leaves of a tree structure.
+The branches of the tree are called _tracks_.
+```
+%nodes {t1:N1 ... tp:Np}
+```
+specifies a set of tracks `t1 t2 ... tp`, and each track `ti` has either nodes `Ni = [ni1 ... nip_i]` or subtracks `Ni = {ti1:Ni1 ... tip_i:Nip_i}`.
+For example,
+```
+%nodes {left:[0 1 2] right:{sub1:[a b] sub2:[0 1]}}
+```
+defines a tree with a `left` track that holds three leaves, and a `right` track that holds two subtracks.
+The nodes themselves are named `left.0`, `left.1`, `left.2`, `right.sub1.a`, `right.sub1.b`, `right.sub2.0` and `right.sub2.1`.
+
 ***
 
 ```
@@ -81,6 +103,21 @@ where `keyword` is one of:
 * `king` or `kinggrid` for the two-dimensional king grid with representative node `0` and edge labels `E`, `NE`, `N`, `NW`, `W`, `SW`, `S` and `SE`;
 * `triangle` or `trianglegrid` for the two-dimensional triangular grid with representative node `0` and edge labels `E`, `NE`, `N`, `W`, `SW` and `S`; and
 * `hex` or `hexgrid` for the two-dimensional hexagonal grid with representative nodes `0` and `1` and edge labels `up`, `dn`, `lt`, `rt`.
+
+***
+
+```
+%save_environment name
+```
+saves the current environment (dimension, nodes, alphabet and topology) into the variable `name`.
+It can later be loaded, or used as an argument in commands that expect several environments.
+
+***
+
+```
+%load_environment name
+```
+loads the environment stored in `name` and makes it the current global environment.
 
 ## Defining objects
 
@@ -112,18 +149,49 @@ This command accepts the following optional arguments:
 ***
 
 ```
-%compute_forbidden_patterns name radius
+%compute_forbidden_patterns name
 ```
 computes a set of forbidden patterns for the SFT `name` and stores them for later use.
-The number `radius` specifies the size of the domain where we look for the patterns; it should be large enough to contain every variable of the FO formula of the SFT.
+
+This command accepts the following optional arguments:
+* `radius=r` specifies the size of the domain where we look for the patterns; the default is 0, i.e. we only use the support of the defining formula.
 Choosing a large radius increases the time and memory usage, but may result in a smaller set of forbidden patterns.
+* `filename=f` stores the patterns in the file `f.output`.
 
 ***
 
 ```
-%CA name t1; t2; ... tn
+%load_forbidden_patterns name filename
 ```
-specifies a cellular automaton with a given name on the full shift as a list of transitions.
+loads the forbidden patterns from `filename.output` and assigns them to the SFT `name`.
+This is convenient if the computation of the patterns takes a long time, so they don't have to be recomputed whenever one modifies and reruns a script.
+
+***
+
+```
+%intersection name sft1 sft2 ... sftn
+```
+defines the SFT `name` as the intersection of the SFTs `sfti`.
+The SFTs should be compatible, i.e. defined on the same environment.
+
+***
+
+```
+%product name sft1 sft2 ... sftn
+```
+defines the SFT `name` as the Cartesian product of the SFTs `sfti`.
+The set of nodes of `name` is the disjoint union of the nodes of the components, arranged in tracks named by the integers `0 1 ... n`.
+
+This command accepts the following optional arguments:
+* `tracks=[t1 ... tn]` specifies custom names for the tracks.
+
+***
+
+```
+%block_map name t1; t2; ... tn
+```
+specifies a block map with a given name on the full shift as a list of transitions.
+`%CA` is an alias for this command, which suggests that we are defining a cellular automaton (a block map with equal domain and codomain).
 Each transition `ti` has the form
 ```
 r a formula
@@ -133,12 +201,43 @@ It should begin with an unrestricted universal quantifier.
 For each node, all but one symbol should be given a formula.
 It is the user's responsibility to make sure that the transitions do not overlap.
 
+This command accepts the following optional arguments:
+* `domain=env_name` specifies the environment of the domain of the block map. It should have been saved previously with `%save_environment`. If the domain is not specified, the current environment is used.
+* `codomain=env_name` specifies the codomain with the same semantics.
+
 ***
 
 ```
-%compose_CA name ca1 ca2 ... can
+%compose name bm1 bm2 ... bmn
 ```
-defines a cellular automaton with the given name as a composition of other cellular automata.
+defines a block map with the given name as a composition of other block maps.
+
+***
+
+```
+%relation name bm
+```
+computes the "graph" or relation defining the block map `bm`, which is an SFT, and stores it to `name`.
+If the block map has domain **D** and codomain **C**, then the relation is the subset **{ (x, bm(x)) : x ∈ D}** of the Cartesian product **D × C**.
+The two tracks are named `0` and `1`.
+
+This command accepts the following optional arguments:
+* `tracks=[a b]` specifies custom names for the tracks.
+
+***
+
+```
+%preimage name bm sft
+```
+computes the preimage of the SFT `sft` under the block map `bm`, which is an SFT, and stores it into `name`.
+
+
+***
+
+```
+%fixed_points name ca
+```
+computes the set of fixed points of the CA `ca`, which is an SFT, and stores it into `name`.
 
 ***
 
@@ -179,12 +278,13 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 ```
 %equal name1 name2
 ```
-checks whether the given SFTs or cellular automata are equal.
+checks whether the given SFTs or block maps are equal.
 On SFTs, this is a partial operation that is not guaranteed to terminate.
 
 This command accepts the following optional arguments:
 * `method = M` specifies the class of configurations used to separate SFTs. The default is `periodic`, but `recognizable` (eventually periodic in each cardinal direction) is also supported.
 * `expect = x` is used in internal tests to verify the correct return value.
+* `@verbose` prints additional information during the computation.
 
 ***
 
@@ -289,6 +389,13 @@ The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes t
 ```
 starts the visualizer in a new window.
 Execution of the script resumes when the user closes the window.
+
+This command accepts the following optional arguments:
+* `x_size=a` and `y_size=b` specify the size of the grid. The defualt is 10-by-10.
+* `@x_periodic` and `@y_periodic` specify that the grid should wrap around in the x- or y-direction.
+* `node_offsets = {n1:[x1,y1] ... nk:[xk,yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
+* `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
+* `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
 
 ***
 
