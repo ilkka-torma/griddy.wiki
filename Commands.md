@@ -198,12 +198,15 @@ r a formula
 ```
 where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a [first order formula](../First-order-formulas) specifying the condition for the node `r` to assume the symbol `a` on the next time step.
 It should begin with an unrestricted universal quantifier.
-For each node, all but one symbol should be given a formula.
-It is the user's responsibility to make sure that the transitions do not overlap.
+If several formulas for a representative node `r` evaluate to true, the one that occurs earliest in the list is used.
+If no formulas evaluate to true, a default symbol is used.
+It is the first symbol in the alphabet of this node that is not used in a rule, or the first symbol if they all are used in at least one rule.
 
 This command accepts the following optional arguments:
 * `domain=env_name` specifies the environment of the domain of the block map. It should have been saved previously with `%save_environment`. If the domain is not specified, the current environment is used.
 * `codomain=env_name` specifies the codomain with the same semantics.
+* `@check_overlaps` checks whether the given rules contain overlaps, throwing an error if they do.
+* `@ignore_overlaps` asserts that the rules do not contain overlaps. If they really don't, this may make computations with the block map more efficient. If they do, this option results in undefined behavior.
 
 ***
 
@@ -396,6 +399,7 @@ This command accepts the following optional arguments:
 * `node_offsets = {n1:[x1,y1] ... nk:[xk,yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
+* `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the SFT `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
 
 ***
 
