@@ -99,7 +99,8 @@ The topology (and the dimension and set of representative nodes) can also be spe
 %topology keyword
 ```
 where `keyword` is one of:
-* `grid`, `square` or `squaregrid` for the two-dimensional square grid with representative node `0` and edge labels `up`, `dn`, `lt` and `rt`;
+* `line` for the one-dimensional bi-infinite path with representative node `0` and edge labels `lt` and `rt`;
+* `grid`, `square` or `squaregrid` for the two-dimensional square grid with representative node `0` and edge labels `up`, `dn`, `lt` and `rt` (the default topology);
 * `king` or `kinggrid` for the two-dimensional king grid with representative node `0` and edge labels `E`, `NE`, `N`, `NW`, `W`, `SW`, `S` and `SE`;
 * `triangle` or `trianglegrid` for the two-dimensional triangular grid with representative node `0` and edge labels `E`, `NE`, `N`, `W`, `SW` and `S`; and
 * `hex` or `hexgrid` for the two-dimensional hexagonal grid with representative nodes `0` and `1` and edge labels `up`, `dn`, `lt`, `rt`.
@@ -258,6 +259,16 @@ This command accepts the following optional arguments:
 ## Basic properties of objects
 
 ```
+%show_conf name
+```
+displays the structure and contents of the configuration `name`.
+
+This command accepts the following optional arguments:
+* `@hide_contents` only shows the structure of the configuration (e.g. its dimension and periods, if it is fully periodic).
+
+***
+
+```
 %show_parsed name
 ```
 displays the parsed first order formula of the SFT `name`.
@@ -294,10 +305,13 @@ This command accepts the following optional arguments:
 ```
 %contain name1 name2
 ```
-checks whether one SFT contains another, and displays a separating periodic configuration if it does not.
+checks whether one SFT contains another, and displays a separating configuration if it does not.
 This is a partial operation that is not guaranteed to terminate.
 
-This command accepts the same optional arguments as `%equal`.
+If `name2` is a configuration, the command instead checks whether it is in the SFT `name1`.
+
+This command accepts the same optional arguments as `%equal`, plus the following:
+* `conf_name = name` saves the separating configuration to the variable `name`, if one is found.
 
 ***
 
@@ -343,6 +357,7 @@ This command accepts the following optional arguments:
 * `@verbose` prints additional information along the computation.
 * `print_freq_pop = n` and `print_freq_cyc = n` control the frequency of printing info if `@verbose` is used.
 * `expect = x`, used for internal testing.
+* `conf_name = name` saves a minimum-density periodic configuration to the variable `name` instead of displaying it. This option cannot be used with mode `L`.
 
 ***
 
@@ -400,6 +415,7 @@ This command accepts the following optional arguments:
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the SFT `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
+* `initial = name` initially fills the grid with the contents of the configuration `name`.
 
 ***
 
