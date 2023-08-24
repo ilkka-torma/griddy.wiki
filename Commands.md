@@ -389,7 +389,7 @@ This command accepts the following optional arguments:
 ***
 
 ```
-%entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
+%entropy_lower_bound name p1 p2 ... pd
 ```
 computes a lower bound for the topological entropy of the SFT `name` by enumerating periodic configuration of periods **p1 × p2 × ... × pd**.
 
