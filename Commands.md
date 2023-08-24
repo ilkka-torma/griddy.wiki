@@ -384,13 +384,17 @@ computes an upper bound for the topological entropy of SFT `name` by counting lo
 
 This command accepts the following optional arguments:
 * `radius = r` uses an additional radius to determine the validity of local patterns.
+* `method = deduce` (the default) calls the SAT solver to directly enumerate patterns, while `method = recursive` recursively splits the pattern and counts the two halves separately. The latter is currently slower.
 
 ***
 
 ```
 %entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
 ```
-computes a lower bound for the topological entropy of the SFT `name` by gluing patterns of shape **p1·s1 × p2·s2 × ... × pd·sd** into a periodic configuration of periods **p1 × p2 × ... × pd**.
+computes a lower bound for the topological entropy of the SFT `name` by enumerating periodic configuration of periods **p1 × p2 × ... × pd**.
+
+This command accepts the following optional arguments:
+* `method = glue` instead expects positional arguments `p1 p2 ... pd; s1 s2 ... sd`, and enumerates patterns of shape **p1·s1 × p2·s2 × ... × pd·sd** that have a **p1 × p2 × ... × pd**-periodic border.
 
 ## Visualization
 
