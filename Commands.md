@@ -434,3 +434,4 @@ attempts to tile **side^d**-shaped boxes with periodic boundary conditions for s
 
 This command accepts the following optional arguments:
 * `min = side` starts tiling from a box of shape `side^d`.
+* `@verbose` prints additional information along the computation.
