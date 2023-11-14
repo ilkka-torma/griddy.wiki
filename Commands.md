@@ -410,7 +410,7 @@ starts the visualizer in a new window.
 Execution of the script resumes when the user closes the window.
 
 This command accepts the following optional arguments:
-* `x_size=a` and `y_size=b` specify the size of the grid. The defualt is 10-by-10.
+* `x_size=a` and `y_size=b` specify the size of the grid. The default is 10-by-10.
 * `@x_periodic` and `@y_periodic` specify that the grid should wrap around in the x- or y-direction.
 * `node_offsets = {n1:[x1,y1] ... nk:[xk,yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
@@ -431,3 +431,6 @@ attempts to tile a **side^d**-shaped box with periodic boundary conditions.
 %keep_tiling name
 ```
 attempts to tile **side^d**-shaped boxes with periodic boundary conditions for successively larger values of **side**.
+
+This command accepts the following optional arguments:
+* `min = side` starts tiling from a box of shape `side^d`.
