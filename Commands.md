@@ -418,7 +418,7 @@ This command accepts the following optional arguments:
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the SFT `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
 * `initial = name` initially fills the grid with the contents of the configuration `name`.
 
-***
+### Assorted
 
 ```
 %tile_box name side
