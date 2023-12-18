@@ -119,6 +119,7 @@ It can later be loaded, or used as an argument in commands that expect several e
 %load_environment name
 ```
 loads the environment stored in `name` and makes it the current global environment.
+If `name` is an SFT, the command loads the environment of that SFT instead.
 
 ## Defining objects
 
@@ -170,10 +171,69 @@ This is convenient if the computation of the patterns takes a long time, so they
 ***
 
 ```
-%intersection name sft1 sft2 ... sftn
+%sofic1D name sft_name
 ```
-defines the SFT `name` as the intersection of the SFTs `sfti`.
+converts the one-dimensional SFT `sft_name` into a one-dimensional sofic shift and stores it as `name`.
+Internally, these shifts are stored as labeled transition graphs.
+
+***
+
+```
+%determinize name
+```
+converts the internal representation of a given one-dimensional sofic shift into an equivalent right-resolving one.
+Many operations on sofic shifts expect their arguments to be right-resolving.
+
+***
+
+```
+%minimize name
+```
+converts the internal representation (assumed to be right-resolving) of a given one-dimensional sofic shift into one with a minimal number of vertices.
+This will likely speed up subsequent operations, and is required by some, notably equivalence tests.
+
+***
+
+```
+%trace name sft_name size spec
+```
+extracts a one-dimensional _trace_ of a multidimensional SFT `sft_name` and stores it as the one-dimensional sofic shift `name`.
+The trace is a set of configurations extracted from local approximations and/or periodic subsets of the SFT; for example, one can extract all horizontal rows that occur in (0,5)-periodic configurations of a 2D SFT, or the central rows of all height-5 strips that do not violate its local rules.
+
+The argument `size` gives the dimensions of the trace alphabet.
+It is a list of integers `[s1 s2 ... sd]` of the same length as the SFT dimension.
+The resulting sofic shift will have nodes of the form `i1.i2...id.n`, where each `ij` is between `0` and `sj-1`, and `n` is a node of the SFt.
+
+The last argument `spec` gives the structure of the trace.
+It is also a list of the same length as the SFT dimension.
+Each element of the list must be one of the following.
+* `dir`, denoting the direction of the trace. There must be exactly one `dir`, and typically the corresponding number in `size` is `1`.
+* `[per p]`, where `p` is a positive integer. It denotes a periodic direction of period `p`.
+* `[a b]`, where each of `a` and `b` is one of the following:
+  - `[rad r]`, where `r` is a nonnegative integer. It denotes that the SFT rule is checked for `r` cells in the given direction beyond the `size` range.
+  - `[uper t p]`, where `t` is a nonnegative integer `p` a positive integer. It denotes that the SFT rule is checked for `t+p` cells beyond the `size` range, and the configuration continues `p`-periodically.
+
+For example, if one has a 3D SFT `A`, and wishes to extract the central part of shape `Z×{0,1}×{0}` of all `Z×Z×[-3,4]`-shaped configurations that follow the local rules of `A` and are 4-periodic in the y-direction, the right command is
+```
+%trace B A [1 2 1] [dir [per 4] [[rad 3] [rad 3]]]
+```
+
+***
+
+```
+%intersection name name1 name2 ... namen
+```
+defines the SFT `name` as the intersection of the SFTs `namei`.
 The SFTs should be compatible, i.e. defined on the same environment.
+All of the `namei` can also be one-dimensional sofic shifts, in which case `name` will be as well.
+
+***
+
+```
+%union name name1 name2 ... namen
+```
+defines the one-dimensional sofic shift `name` as the union of the sofic shifts `namei`.
+The sofic shifts should be compatible, i.e. defined on the same environment.
 
 ***
 
@@ -292,7 +352,7 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 ```
 %equal name1 name2
 ```
-checks whether the given SFTs or block maps are equal.
+checks whether the given SFTs, one-dimensional sofic shifts or block maps are equal.
 On SFTs, this is a partial operation that is not guaranteed to terminate.
 
 This command accepts the following optional arguments:
@@ -305,7 +365,8 @@ This command accepts the following optional arguments:
 ```
 %contain name1 name2
 ```
-checks whether one SFT contains another, and displays a separating configuration if it does not.
+checks whether one SFT or sofic shift contains another.
+In the case of SFTs, it also displays a separating configuration if one is found.
 This is a partial operation that is not guaranteed to terminate.
 
 If `name2` is a configuration, the command instead checks whether it is in the SFT `name1`.
@@ -406,7 +467,7 @@ The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes t
 ```
 %tiler name
 ```
-starts the visualizer in a new window.
+starts the visualizer on the given SFT or one-dimensional sofic shift `name` in a new window.
 Execution of the script resumes when the user closes the window.
 
 This command accepts the following optional arguments:
@@ -415,7 +476,7 @@ This command accepts the following optional arguments:
 * `node_offsets = {n1:[x1,y1] ... nk:[xk,yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
-* `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the SFT `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
+* `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the shift space `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
 * `initial = name` initially fills the grid with the contents of the configuration `name`.
 
 ### Assorted
