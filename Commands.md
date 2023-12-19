@@ -220,6 +220,9 @@ For example, if one has a 3D SFT `A`, and wishes to extract the central part of 
 %trace B A [1 2 1] [dir [per 4] [[rad 3] [rad 3]]]
 ```
 
+This command accepts the following optional arguments:
+* `extra_rad=r` uses `r` additional cells in each non-periodic direction when computing the vertices of the transition graph. Setting a small but positive `r` will typically result in a much smaller graph that is computed much faster, as the edges of the patterns are more constrained.
+
 ***
 
 ```
