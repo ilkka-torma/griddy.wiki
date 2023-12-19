@@ -175,6 +175,7 @@ This is convenient if the computation of the patterns takes a long time, so they
 ```
 converts the one-dimensional SFT `sft_name` into a one-dimensional sofic shift and stores it as `name`.
 Internally, these shifts are stored as labeled transition graphs.
+The SFT should have its forbidden patterns computed.
 
 ***
 
@@ -189,8 +190,9 @@ Many operations on sofic shifts expect their arguments to be right-resolving.
 ```
 %minimize name
 ```
-converts the internal representation (assumed to be right-resolving) of a given one-dimensional sofic shift into one with a minimal number of vertices.
-This will likely speed up subsequent operations, and is required by some, notably equivalence tests.
+converts the internal representation (assumed to be transitive and right-resolving) of a given one-dimensional sofic shift into one with a minimal number of vertices.
+This will likely speed up subsequent operations.
+Even if the sofic shift is not transitive, the new representation will probably be smaller, but it is not guaranteed to be the smallest possible.
 
 ***
 
@@ -347,6 +349,13 @@ displays the compiled first order formula of the SFT `name`.
 ```
 displays the list of forbidden patterns of the SFT `name`, if one has been defined or computed.
 
+***
+
+```
+%show_graph name
+```
+displays the internal transition graph of the sofic shift `name`.
+
 ## Comparing objects
 
 ```
@@ -354,6 +363,8 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 ```
 checks whether the given SFTs, one-dimensional sofic shifts or block maps are equal.
 On SFTs, this is a partial operation that is not guaranteed to terminate.
+If the sofic shifts are transitive and their presentations have been minimized, this operation is reasonably fast; otherwise it may take a long time.
+In particular, if either of the sofic shifts is not transitive, determinizing or minimizing before the comparison may not result in an overall speedup.
 
 This command accepts the following optional arguments:
 * `method = M` specifies the class of configurations used to separate SFTs. The default is `periodic`, but `recognizable` (eventually periodic in each cardinal direction) is also supported.
