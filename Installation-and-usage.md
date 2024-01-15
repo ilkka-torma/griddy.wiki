@@ -6,7 +6,7 @@ You will also need the following Python libraries, which can be installed via Pi
 * [Parsy](https://pypi.org/project/parsy/)
 * [PuLP](https://pypi.org/project/PuLP/)
 * [Python-sat](https://pypi.org/project/python-sat/)
-* [Pygame](https://pypi.org/project/pygame/) and [Pygame-GUI](https://pypi.org/project/pygame-gui/) (if you wish to run the visualizer)
+* [Pygame](https://pypi.org/project/pygame/), [Pygame-GUI](https://pypi.org/project/pygame-gui/) and [NumPy](https://pypi.org/project/numpy/) )(if you wish to run the visualizer)
 
 ## Usage
 
