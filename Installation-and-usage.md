@@ -44,3 +44,6 @@ python -m venv .
 ```
 
 from a console in the Diddy directory.
+
+Alternatively, you can try adding the Diddy directory to the `PYTHONPATH` environment variable.
+Note that modifying `PYTHONPATH` permanently is not recommended.
