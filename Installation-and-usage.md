@@ -8,6 +8,9 @@ You will also need the following Python libraries, which can be installed via Pi
 * [Python-sat](https://pypi.org/project/python-sat/)
 * [Pygame](https://pypi.org/project/pygame/), [Pygame-GUI](https://pypi.org/project/pygame-gui/) and [NumPy](https://pypi.org/project/numpy/) (if you wish to run the visualizer)
 
+The repository contains two script files, `pip-installs.bat` for Windows and `pip-installs.sh` for Linux, which automatically install these.
+The latter script can be invoked with `-t` to avoid installing the packages specific to the visualizer.
+
 ## Usage
 
 The main file of the project is `diddy.py`.
@@ -17,7 +20,15 @@ To run a Diddy script, save it into a text file and run
 python diddy.py <scriptfile>
 ```
 
+or, depending on your setup and operating system,
+
+```
+python3 diddy.py <scriptfile>
+```
+
 from a console.
+Note that Diddy requires Python 3.
 
 Diddy is (supposed to be) multi-platform software.
-It has been tested on Windows 10, Windows 11 and Debian Linux.
+It has been tested on Windows 10, Windows 11 and Debian Linux with Python 3.9.
+Earlier versions of Python 3 may or may not be compatible.
