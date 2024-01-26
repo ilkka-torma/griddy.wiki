@@ -35,7 +35,8 @@ Earlier versions of Python 3 may or may not be compatible.
 
 ## Troubleshooting
 
-If you get a `ModuleNotFoundError`, you can try creating a separate [Python virtual environment](https://docs.python.org/3/library/venv.html) for Diddy.
+If you get a `ModuleNotFoundError`, it may be caused by having more than one version of Python installed.
+You can try creating a separate [Python virtual environment](https://docs.python.org/3/library/venv.html) for Diddy to make sure you're using a consistent version.
 Do this by running the command
 
 ```
