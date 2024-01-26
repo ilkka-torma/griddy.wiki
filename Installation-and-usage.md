@@ -32,3 +32,14 @@ Note that Diddy requires Python 3.
 Diddy is (supposed to be) multi-platform software.
 It has been tested on Windows 10, Windows 11 and Debian Linux with Python 3.9.
 Earlier versions of Python 3 may or may not be compatible.
+
+## Troubleshooting
+
+If you get a `ModuleNotFoundError`, you can try creating a separate [Python virtual environment](https://docs.python.org/3/library/venv.html) for Diddy.
+Do this by running the command
+
+```
+python -m venv .
+```
+
+from a console in the Diddy directory.
