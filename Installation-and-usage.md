@@ -17,16 +17,16 @@ The main file of the project is `diddy.py`.
 To run a Diddy script, save it into a text file and run
 
 ```
-python diddy.py <scriptfile>
+python diddy.py path/to/script
 ```
 
 or, depending on your setup and operating system,
 
 ```
-python3 diddy.py <scriptfile>
+python3 diddy.py path/to/script
 ```
 
-from a console.
+from a console in the Diddy directory, i.e. the one that contains `diddy.py`.
 Note that Diddy requires Python 3.
 
 Diddy is (supposed to be) multi-platform software.
