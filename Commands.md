@@ -324,6 +324,17 @@ This command accepts the following optional arguments:
 ## Basic properties of objects
 
 ```
+%info name1 ... namen
+```
+prints some information about the given named objects (configurations, SFTs, sofic shifts and/or block maps).
+If no names are given, it prints information about the current global environment instead.
+
+This command accepts the following optional arguments:
+* `@verbose` prints more detailed information.
+
+***
+
+```
 %show_conf name
 ```
 displays the structure and contents of the configuration `name`.
@@ -360,6 +371,18 @@ displays the list of forbidden patterns of the SFT `name`, if one has been defin
 displays the internal transition graph of the sofic shift `name`.
 
 ## Comparing objects
+
+```
+%empty name
+```
+checks whether the given SFT or one-dimensional sofic shift is empty, by either proving that it is or finding a periodic configuration.
+For two- and higher-dimensional SFTs, this is a partial operation that is not guaranteed to terminate.
+More specifically, it will not terminate when `name` is a nonempty aperiodic SFT.
+
+This command accepts the following optional arguments:
+* `expect = x` is used in internal tests to verify the correct return value.
+* `conf_name = conf` saves the (periodic) configuration of the SFT into a variable, if one is found.
+* `@verbose` prints additional information during the computation.
 
 ```
 %equal name1 name2
