@@ -9,10 +9,18 @@ They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbo
 ### Addressing
 
 The construct `x.y` has several related but distinct meanings depending on the types of `x` and `y`.
-* If `x` is a cell **(x1, x2, ..., xd)**, then `y` must be a representative node **r**, and `x.y` refers to the node **(x1, x2, ..., xd, r)**.
-* If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd, r)** in the same cell as `x`. This syntax can be used only if the nodes have no tracks.
+In any case, `x` must be either a cell, a node, or a track of nodes in a cell.
+For example, if the set of representative nodes is `[a.0 a.1 b.0.0 b.0.1 b.1.0 b.1.1]`, then `a`, `b`, `b.0` and `b.1` are tracks; as shown, tracks can be nested.
+* If `x` is a cell **(x1, x2, ..., xd)**, then `y` must be a representative node **r** or a track **T**.
+  Then `x.y` refers to the node **(x1, x2, ..., xd, r)** or the track of all nodes **(x1, x2, ..., xd, r)** for **r** in **T**.
+* If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd, r)** in the same cell as `x`. This syntax can be used only if the representative nodes have no tracks.
 * If `x` is a node and `y` is the label of an edge whose source is `x`, then `x.y` is the target node of that edge.
-* If `x` is a node, then `x._` is the cell containing it.
+  If no such edge exists, Diddy gives an error.
+  The existence of an edge with label `y` can be tested with `has x y`; a useful idiom is `has x y -> x.y = ...`.
+* If `x` is a cell and `y` is the label of an edge, then `x.y` is a cell such that some edge with label `y` connects a node of `x` to a node of `x.y`.
+  In case `x.y` does not exist, Diddy gives an error; in case several such cells exist, one of them is chosen in a consistent way.
+* If `x` is a node, track or cell with coordinates **(x1, x2, ..., xd)** and `y` is a vector **(y1, y2, ..., yd)**, then `x.y` is the node, track or cell with coordinates **(x1+y1, x2+y2, ..., xd+yd)** and the same representative node(s) as `x`.
+* If `x` is a node or track, then `x._` is the cell containing it.
 
 ### Node properties
 
