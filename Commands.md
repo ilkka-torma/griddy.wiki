@@ -442,7 +442,7 @@ computes all compositions of length at most `radius` of the given list of cellul
 It displays the number of distinct compositions of each length.
 
 This command accepts the following optional arguments:
-* `filename = outfile` writes all minimal equality relations between the compositions into `outfile`.
+* `filename = outfile` writes a list of unique compositions of CA into `outfile`.
 
 ## Analysis of dynamical properties
 
