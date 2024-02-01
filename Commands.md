@@ -384,6 +384,8 @@ This command accepts the following optional arguments:
 * `conf_name = conf` saves the (periodic) configuration of the SFT into a variable, if one is found.
 * `@verbose` prints additional information during the computation.
 
+***
+
 ```
 %equal name1 name2
 ```
@@ -434,10 +436,13 @@ This command accepts the following optional arguments:
 ***
 
 ```
-%compute_CA_ball radius outfile ca1 ca2 ... can
+%compute_CA_ball radius ca1 ca2 ... can
 ```
 computes all compositions of length at most `radius` of the given list of cellular automata, and checks which of them are equal.
-It displays the number of distinct compositions of each length, and writes the equality relations into `outfile`.
+It displays the number of distinct compositions of each length.
+
+This command accepts the following optional arguments:
+* `filename = outfile` writes all minimal equality relations between the compositions into `outfile`.
 
 ## Analysis of dynamical properties
 
