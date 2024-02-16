@@ -61,6 +61,8 @@ The weights are used only by the density-related commands.
 %dim d
 ```
 specifies the dimension, which must be a positive integer.
+This command also sets the topology to the von Neumann neighborhood encoded in unary, using the symbols `Z` for **0**, `P` for **1** and `N` for **-1**.
+For example, `%dim 3` results in the topology with edges `ZZP`, `ZZN`, `ZPZ`, `ZNZ`, `PZZ`, and `NZZ` with corresponding directions **(0,0,1)**, **(0,0,-1)**, **(0,1,0)**, **(0,-1,0)**, **(1,0,0)** and **(-1,0,0)**.
 
 ***
 
