@@ -17,10 +17,11 @@ An optional argument is given as `name = value`.
 All Diddy objects live on top of an infinite directed multigraph called the _topology_.
 To specify the nodes of the topology, one gives a _dimension_ **d ≥ 1**, a finite set **R = {r1, ..., rk}** of _representative nodes_.
 The nodes of the topology are **d+1**-tuples whose first **d** items are integers and the last one is from **R**.
-For a fixed integer vector **(v1, ..., vd)**, the set of all nodes of the form **(v1, ..., vd, r)** for **r ∈ R** is called a _cell_.
+For a fixed integer vector **(v1, ..., vd)**, the set of all nodes of the form **(v1, ..., vd; r)** for **r ∈ R** is called a _cell_.
+If the set of representative nodes is not specified, it is assumed to contain a single unnamed node, and then nodes, cells and vectors can be used interchangeably.
 
-The edges of the topology are specified by a set of _representative edges_ of the form **(0, ..., 0, ri) → (x1, ..., xd, rj)**.
-This will induce an edge **(y1, ..., yd, ri) → (y1+x1, ..., yd+xd, rj)** in the topology for all integer vectors **(y1, ..., yd)**.
+The edges of the topology are specified by a set of _representative edges_ of the form **(0, ..., 0; ri) → (x1, ..., xd; rj)**.
+This will induce an edge **(y1, ..., yd; ri) → (y1+x1, ..., yd+xd; rj)** in the topology for all integer vectors **(y1, ..., yd)**.
 The representative edges can be given labels, which are copied to the respective edges of the topology.
 
 One also needs to specify the _alphabet_, which is a finite set of colors.
@@ -67,20 +68,21 @@ specifies the dimension, which must be a positive integer.
 %nodes r1 r2 ... rk
 ```
 specifies the set of representative nodes.
-Each node can be an integer or a string of alphanumeric characters and underscores.
+Each node is a list of integers and/or strings of alphanumeric characters and underscores, separated by periods.
+For example, `a`, `0`, `the_node`, `a.0` and `this.is.node.0` are valid names of nodes.
+The periods organize the nodes into _tracks_, which can be nested.
+The above node `this.is.node.0` belongs to the tracks `this`, `this.is`, and `this.is.node`.
 
 The nodes can also be defined as the leaves of a tree structure.
-The branches of the tree are called _tracks_.
 ```
-%nodes {t1:N1 ... tp:Np}
+%nodes {t1 ... tp}
 ```
-specifies a set of tracks `t1 t2 ... tp`, and each track `ti` has either nodes `Ni = [ni1 ... nip_i]` or subtracks `Ni = {ti1:Ni1 ... tip_i:Nip_i}`.
+specifies a set of tracks `t1 t2 ... tp`, and each track `ti` is either a single label `li`, or a label of a track `li:{ti1 ... tiq}` where the `tij` have the same syntax.
 For example,
 ```
-%nodes {left:[0 1 2] right:{sub1:[a b] sub2:[0 1]}}
+%nodes {blank left:{0 1 2} right:{sub1:{a b} sub2:{0 1}}}
 ```
-defines a tree with a `left` track that holds three leaves, and a `right` track that holds two subtracks.
-The nodes themselves are named `left.0`, `left.1`, `left.2`, `right.sub1.a`, `right.sub1.b`, `right.sub2.0` and `right.sub2.1`.
+defines the nodes `blank`, `left.0`, `left.1`, `left.2`, `right.sub1.a`, `right.sub1.b`, `right.sub2.0` and `right.sub2.1`.
 
 ***
 
@@ -90,19 +92,23 @@ The nodes themselves are named `left.0`, `left.1`, `left.2`, `right.sub1.a`, `ri
 specifies the representative edges of the topology.
 Each edge `ei` is specified as
 ```
-label (0, ..., 0, ri) (x1, ..., xd, rj)
+label (0, ..., 0; ri) (x1, ..., xd; rj)
 ```
 where `label` is an alphanumeric label, the `xi` are integers, and `ri` and `rj` are representative nodes.
+If no representative nodes are given (as in the default environment), edges are specified using vectors as
+```
+label (0, ..., 0) (x1, ..., xd)
+```
 
 The topology (and the dimension and set of representative nodes) can also be specified by
 ```
 %topology keyword
 ```
 where `keyword` is one of:
-* `line` for the one-dimensional bi-infinite path with representative node `0` and edge labels `lt` and `rt`;
-* `grid`, `square` or `squaregrid` for the two-dimensional square grid with representative node `0` and edge labels `up`, `dn`, `lt` and `rt` (the default topology);
-* `king` or `kinggrid` for the two-dimensional king grid with representative node `0` and edge labels `E`, `NE`, `N`, `NW`, `W`, `SW`, `S` and `SE`;
-* `triangle` or `trianglegrid` for the two-dimensional triangular grid with representative node `0` and edge labels `E`, `NE`, `N`, `W`, `SW` and `S`; and
+* `line` for the one-dimensional bi-infinite path with edge labels `lt` and `rt`;
+* `grid`, `square` or `squaregrid` for the two-dimensional square grid with edge labels `up`, `dn`, `lt` and `rt` (the default topology);
+* `king` or `kinggrid` for the two-dimensional king grid with and edge labels `E`, `NE`, `N`, `NW`, `W`, `SW`, `S` and `SE`;
+* `triangle` or `trianglegrid` for the two-dimensional triangular grid with edge labels `E`, `NE`, `N`, `W`, `SW` and `S`; and
 * `hex` or `hexgrid` for the two-dimensional hexagonal grid with representative nodes `0` and `1` and edge labels `up`, `dn`, `lt`, `rt`.
 
 ***
@@ -140,9 +146,10 @@ defines an SFT with the given name defined by forbidding the local patterns `pi`
 The SFT is the set of colorings in which none of the patterns `pi` occur anywhere (translated by any integer vector).
 Each pattern is given as a whitespace-delimited list of specifications of the form
 ```
-(x1, ..., xd, r) : aj
+(x1, ..., xd; r) : aj
 ```
-which defines that the pattern contains symbol `a` at node `(x1, ..., xd, r)`.
+which defines that the pattern contains symbol `a` at node `(x1, ..., xd; r)`.
+If no representative nodes exist, `;r` can be dropped.
 A first order formula for the SFT is also automatically deduced.
 
 This command accepts the following optional arguments:
@@ -263,7 +270,8 @@ Each transition `ti` has the form
 r a formula
 ```
 where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a [first order formula](../First-order-formulas) specifying the condition for the node `r` to assume the symbol `a` on the next time step.
-It should begin with an unrestricted universal quantifier.
+If no representative nodes exist, `r` should be dropped.
+The formula should begin with an unrestricted universal quantifier.
 If several formulas for a representative node `r` evaluate to true, the one that occurs earliest in the list is used.
 If no formulas evaluate to true, a default symbol is used.
 It is the first symbol in the alphabet of this node that is not used in a rule, or the first symbol if they all are used in at least one rule.
@@ -469,7 +477,7 @@ This command accepts the following optional arguments:
 ```
 computes a lower bound for the density of a configuration in the SFT `name`.
 It performs an automated discharging argument, in which charge is transferred along the vectors `vi` based on the contents of the neighborhood `{c1, c2, ..., cm}`.
-The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology.
+The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology, i.e. vectors `(x1, ..., xd; r)` if representative nodes exist, or `(x1, ..., xd)` if not.
 
 This command accepts the following optional arguments:
 * `@show_rules` displays the computed discharging rules at the end of the computation.
@@ -515,7 +523,7 @@ Execution of the script resumes when the user closes the window.
 This command accepts the following optional arguments:
 * `x_size=a` and `y_size=b` specify the size of the grid. The default is 10-by-10.
 * `@x_periodic` and `@y_periodic` specify that the grid should wrap around in the x- or y-direction.
-* `node_offsets = {n1:[x1,y1] ... nk:[xk,yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
+* `node_offsets = {n1:[x1 y1] ... nk:[xk yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the shift space `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
