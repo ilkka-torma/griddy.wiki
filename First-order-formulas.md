@@ -10,9 +10,9 @@ They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbo
 
 The construct `x.y` has several related but distinct meanings depending on the types of `x` and `y`.
 In any case, `x` must be either a cell, a node, or a track of nodes in a cell.
-For example, if the set of representative nodes is `[a b.0 b.0 b.1.0 b.1.1]`, then `b`, `b.0` and `b.1` are tracks; as shown, tracks can be nested.
-* If `x` is a cell **(x1, x2, ..., xd)**, then `y` must be a representative node **r** or a track **T**.
-  Then `x.y` refers to the node **(x1, x2, ..., xd; r)** or the track of all nodes **(x1, x2, ..., xd; r)** for **r** in **T**.
+For example, if the set of representative nodes is `[a b.0.0 b.0.1 b.1.0 b.1.1]`, then `b`, `b.0` and `b.1` are tracks; as shown, tracks can be nested.
+* If `x` is a cell **(x1, x2, ..., xd)** and `y` is a representative node **r** or a track **T**, then `x.y` refers to the node **(x1, x2, ..., xd; r)** or the track of all nodes **(x1, x2, ..., xd; r)** for **r** in **T**.
+* If `x` is a track **(x1, x2, ..., xd; T)** and `y` is a representative node or sub-track of **T**, then `x.y` is the corresponding node or sub-track of the same cell.
 * If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd; r)** in the same cell as `x`. This syntax can be used only if the representative nodes have no tracks.
 * If `x` is a node and `y` is the label of an edge whose source is `x`, then `x.y` is the target node of that edge.
   If no such edge exists, Diddy gives an error.
