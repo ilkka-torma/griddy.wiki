@@ -1,4 +1,4 @@
-In Diddy, shifts of finite type and cellular automata can be defined using first order (FO) logical formulas.
+In Griddy, shifts of finite type and cellular automata can be defined using first order (FO) logical formulas.
 This page described their syntax and semantics.
 
 ### Variables
@@ -15,10 +15,10 @@ For example, if the set of representative nodes is `[a b.0.0 b.0.1 b.1.0 b.1.1]`
 * If `x` is a track **(x1, x2, ..., xd; T)** and `y` is a representative node or sub-track of **T**, then `x.y` is the corresponding node or sub-track of the same cell.
 * If `x` is a node and `y` is a representative node **r**, then `x.y` refers to the node **(z1, z2, ..., zd; r)** in the same cell as `x`. This syntax can be used only if the representative nodes have no tracks.
 * If `x` is a node and `y` is the label of an edge whose source is `x`, then `x.y` is the target node of that edge.
-  If no such edge exists, Diddy gives an error.
+  If no such edge exists, Griddy gives an error.
   The existence of an edge with label `y` can be tested with `has x y`; a useful idiom is `has x y -> x.y = ...`.
 * If `x` is a cell and `y` is the label of an edge, then `x.y` is a cell such that some edge with label `y` connects a node of `x` to a node of `x.y`.
-  In case `x.y` does not exist, Diddy gives an error; in case several such cells exist, one of them is chosen in a consistent way.
+  In case `x.y` does not exist, Griddy gives an error; in case several such cells exist, one of them is chosen in a consistent way.
 * If `x` is a node, track or cell with coordinates **(x1, x2, ..., xd)** and `y` is a vector **(y1, y2, ..., yd)**, then `x.y` is the node, track or cell with coordinates **(x1+y1, x2+y2, ..., xd+yd)** and the same representative node(s) as `x`.
 * If `x` is a node or track, then `x._` is the cell containing it.
 
@@ -41,7 +41,7 @@ The variants `x != y`, `x !@ y` and `x !~ y` are logical negations of the above.
 
 ### Logical connectives
 
-Diddy supports the following logical connectives, listed in order of precedence:
+Griddy supports the following logical connectives, listed in order of precedence:
 * Negation: `! p` is true iff `p` is false.
 * Conjunction: `p & q` is true iff both `p` and `q` are true.
 * Disjunction: `p | q` is true iff `p` or `q` is true.
@@ -52,7 +52,7 @@ Parentheses `()` can be used for grouping.
 
 ### Quantification
 
-Diddy has four kinds of logical quantifiers: existential and universal node quantifiers `E` and `A`, and existential and universal cell quantifiers `EC` and `AC`.
+Griddy has four kinds of logical quantifiers: existential and universal node quantifiers `E` and `A`, and existential and universal cell quantifiers `EC` and `AC`.
 The scope of a quantifier extends as far to the right as possible: to the end of the formula or up to a right parenthesis that matches to the left of the quantifier.
 
 Every FO formula used in a command must begin with an unrestricted universal quantifier.
@@ -72,7 +72,7 @@ The formula `p` can refer to any variables whose scope includes the local defini
 
 ### Numbers
 
-Diddy supports counting, basic integer arithmetic and numeric comparison.
+Griddy supports counting, basic integer arithmetic and numeric comparison.
 A _numeric formula_ is a formula that evaluates to an integer instead of a truth value.
 An integer literal is a numeric formula, and `dist a b` is a numeric formula evaluating to the graph distance between the nodes `a` and `b`.
 
