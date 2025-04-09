@@ -1,4 +1,4 @@
-A Diddy script file consists of a series of _commands_.
+A Griddy script file consists of a series of _commands_.
 Each command is prefixed by the symbol `%`.
 In general, whitespace is not significant except for separating tokens, so commands can span multiple lines.
 The string `--` starts a comment that extends to the end of the line.
@@ -14,7 +14,7 @@ An optional argument is given as `name = value`.
 
 ## Environment setup
 
-All Diddy objects live on top of an infinite directed multigraph called the _topology_.
+All Griddy objects live on top of an infinite directed multigraph called the _topology_.
 To specify the nodes of the topology, one gives a _dimension_ **d ≥ 1**, a finite set **R = {r1, ..., rk}** of _representative nodes_.
 The nodes of the topology are **d+1**-tuples whose first **d** items are integers and the last one is from **R**.
 For a fixed integer vector **(v1, ..., vd)**, the set of all nodes of the form **(v1, ..., vd; r)** for **r ∈ R** is called a _cell_.
@@ -25,7 +25,7 @@ This will induce an edge **(y1, ..., yd; ri) → (y1+x1, ..., yd+xd; rj)** in th
 The representative edges can be given labels, which are copied to the respective edges of the topology.
 
 One also needs to specify the _alphabet_, which is a finite set of colors.
-Diddy objects are classes of colorings of the nodes of the topology, or transformations of such colorings.
+Griddy objects are classes of colorings of the nodes of the topology, or transformations of such colorings.
 
 ***
 
@@ -131,7 +131,7 @@ If `name` is an SFT, the command loads the environment of that SFT instead.
 
 ## Defining objects
 
-Diddy supports the definition of _subshifts of finite type_ (SFTs) and _cellular automata_ (CA) on full shifts.
+Griddy supports the definition of _subshifts of finite type_ (SFTs) and _cellular automata_ (CA) on full shifts.
 
 ***
 
@@ -508,11 +508,11 @@ computes a lower bound for the topological entropy of the SFT `name` by enumerat
 
 ## Visualization
 
-Diddy includes a visualization tool for locally valid patterns in SFTs.
+Griddy includes a visualization tool for locally valid patterns in SFTs.
 It uses the Pygame library.
 The arrow keys can be used to pan the pattern, **a** and **z** zoom, and **s** and **x** change the size of the nodes.
 The left mouse button is used to set the symbol of a node, which in turn is specified by the number keys: **1** and **2** for the first two symbols of the alphabet, **9** for unused, and **0** for unknown.
-The spacebar causes Diddy to attempt to fix some symbols for the unknown nodes that result in a locally valid pattern.
+The spacebar causes Griddy to attempt to fix some symbols for the unknown nodes that result in a locally valid pattern.
 
 ***
 
