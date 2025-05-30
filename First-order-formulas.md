@@ -70,6 +70,13 @@ The formula is true if `q` is true after the following operation: for each occur
 The items `xi` can be variables, literal symbols or entire subformulas (in which case the local variable `ai` holds its truth value).
 The formula `p` can refer to any variables whose scope includes the local definition.
 
+### Local substitutions
+
+The construct `subst n1 := v1 n2 := v2 ... nk := vk in p`, where each `ni` is a node and each `vi` is a symbol, is a local substitution.
+It evaluates the formula `p` in a context where the value of each node `ni` has been replaced by `vi`.
+It can be read as "if `ni` had the value `vi`, then `p` would hold".
+Local substitutions can be nested, with the innermost substitution overriding an outer one whenever they disagree.
+
 ### Numbers
 
 Griddy supports counting, basic integer arithmetic and numeric comparison.
