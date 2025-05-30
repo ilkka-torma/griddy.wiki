@@ -481,6 +481,12 @@ computes a lower bound for the density of a configuration in the SFT `name`.
 It performs an automated discharging argument, in which charge is transferred along the vectors `vi` based on the contents of the neighborhood `{c1, c2, ..., cm}`.
 The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology, i.e. vectors `(x1, ..., xd; r)` if representative nodes exist, or `(x1, ..., xd)` if not.
 
+It is possible to give multiple vectors+neighborhood pairs, essentially forcing the solver to implement a sum of multiple independent discharge functions.
+The syntax for this is
+```
+%density_lower_bound name [v11 v12 ... v1n_1] [c11 c12 ... c1m_1]; ... ; [vk1 vk2 ... vkn_k] [ck1 ck2 ... ckm_k]
+```
+
 This command accepts the following optional arguments:
 * `@show_rules` displays the computed discharging rules at the end of the computation.
 * `radius = r` uses an additional radius to determine the validity of local patterns.
