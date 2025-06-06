@@ -1,12 +1,12 @@
 In Griddy, shifts of finite type and cellular automata can be defined using first order (FO) logical formulas.
 This page described their syntax and semantics.
 
-### Variables
+## Variables
 
 The variables of FO formulas can be any alphabetic words.
 They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbols of the alphabet, or truth values.
 
-### Addressing
+## Addressing
 
 The construct `x.y` has several related but distinct meanings depending on the types of `x` and `y`.
 In any case, `x` must be either a cell, a node, or a track of nodes in a cell.
@@ -22,7 +22,7 @@ For example, if the set of representative nodes is `[a b.0.0 b.0.1 b.1.0 b.1.1]`
 * If `x` is a node, track or cell with coordinates **(x1, x2, ..., xd)** and `y` is a vector **(y1, y2, ..., yd)**, then `x.y` is the node, track or cell with coordinates **(x1+y1, x2+y2, ..., xd+yd)** and the same representative node(s) as `x`.
 * If `x` is a node or track, then `x._` is the cell containing it.
 
-### Node properties
+## Node properties
 
 The construct `x = y` also depends on the types of `x` and `y`.
 If both are symbols of the alphabet, then `x = y` means that they are the same symbol.
@@ -39,7 +39,7 @@ For example, the condition that the distance between `x` and `y` is either zero 
 
 The variants `x != y`, `x !@ y` and `x !~ y` are logical negations of the above.
 
-### Logical connectives
+## Logical connectives
 
 Griddy supports the following logical connectives, listed in order of precedence:
 * Negation: `! p` is true iff `p` is false.
@@ -50,7 +50,7 @@ Griddy supports the following logical connectives, listed in order of precedence
 
 Parentheses `()` can be used for grouping.
 
-### Quantification
+## Quantification
 
 Griddy has four kinds of logical quantifiers: existential and universal node quantifiers `E` and `A`, and existential and universal cell quantifiers `EC` and `AC`.
 The scope of a quantifier extends as far to the right as possible: to the end of the formula or up to a right parenthesis that matches to the left of the quantifier.
@@ -59,25 +59,40 @@ Every FO formula used in a command must begin with an unrestricted universal qua
 For example, if `A x p` is used to define an SFT, then the local rule specifies that `p` should hold whenever `x` is substituted by any node of the topology.
 
 Other quantifiers must be _restricted_.
-The syntax for a restricted existential node quantifier is `E x [n1 r1 ... nk rk] p`, where `x` is a new node variable, each `ni` is an existing node variable, each `ri` is a positive integer, and `p` an FO formula.
-The semantics is that `x` is quantified over the union of the closed radius-`ri` balls of the nodes `ni` (with respect to the path metric of the topology), which is a finite set.
+The syntax for a restricted existential node quantifier is `E x [s] p`, where `x` is a new node variable, `s` is a _finite set of nodes_ (see below), and `p` an FO formula.
+The semantics is that `x` is quantified over the set `s`.
+For example, `E x [y:1] x=a` means that there exists a node `y` within distance 1 from the previously defined node `x` that holds the symbol `a`.
 The universal node quantifier has the analogous semantics.
 
-### Local definitions
+### Finite sets of nodes
+
+Finite sets of nodes can have the following forms.
+First, a _set literal_ is `{n1 n2 ... nk}` (alternatively `{n1, n2, ..., nk}`), where each `ni` is a node.
+
+The _neighborhood_ `N n` contains node `n` and all nodes adjacent to it.
+The _ball_ `B r n` contains all nodes within distance `r` from `n` in the path metric, and has the shorthand `n:r`.
+The _sphere_ `S r n` contains all nodes at distance exactly `r` from `n`.
+If applied to a set, such as in `B 2 {n1, n2, n3}`, these mean the union of individual balls around each node in the set.
+
+Neighborhoods, balls and spheres can be modified by `o` (to exclude `n` itself), `p` (to exclude nodes that are lexicographically less than `n`) and/or `n` (to exclude nodes that are lexicographically greater than `n`). For example, `Bpo 2 n` contains nodes that are within distance 2 of `n` and lexicographically strictly greater than it. The modifiers `p` and `n` are useful when one wants to place a restriction on all pairs of nodes at certain distance.
+
+Sets can be combined: `s1 * s2` is intersection, `s1 + s2` is union, `s1 - s2` is set difference, and `s1 <> s2` is symmetric difference.
+
+## Local definitions
 
 The construct `let f a1 a2 ... an := p in q` is a local definition of an auxiliary predicate `f`.
 The formula is true if `q` is true after the following operation: for each occurrence of `f x1 x2 ... xn` in `q`, replace each `ai` in formula `f` with the corresponding value `xi`, and then replace the occurrence in `q` with the result.
 The items `xi` can be variables, literal symbols or entire subformulas (in which case the local variable `ai` holds its truth value).
 The formula `p` can refer to any variables whose scope includes the local definition.
 
-### Local substitutions
+## Local substitutions
 
 The construct `subst n1 := v1 n2 := v2 ... nk := vk in p`, where each `ni` is a node and each `vi` is a symbol, is a local substitution.
 It evaluates the formula `p` in a context where the value of each node `ni` has been replaced by `vi`.
 It can be read as "if `ni` had the value `vi`, then `p` would hold".
 Local substitutions can be nested, with the innermost substitution overriding an outer one whenever they disagree.
 
-### Numbers
+## Numbers
 
 Griddy supports counting, basic integer arithmetic and numeric comparison.
 A _numeric formula_ is a formula that evaluates to an integer instead of a truth value.
