@@ -414,7 +414,7 @@ This command accepts the following optional arguments:
 ```
 %contain name1 name2
 ```
-checks whether one SFT or sofic shift contains another.
+checks whether one SFT or sofic shift (name1) contains another (name2).
 In the case of SFTs, it also displays a separating configuration if one is found.
 This is a partial operation that is not guaranteed to terminate.
 
