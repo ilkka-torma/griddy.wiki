@@ -31,7 +31,9 @@ Thus, if `x` is a node and `a` a symbol, `x = a` means that node `x` has the sym
 
 The construct `x @ y` means that the nodes `x` and `y` are equal, i.e. the same node.
 
-The construct `x ~ y` means that the nodes `x` and `y` are adjacent, i.e. connected by a single edge.
+The construct `x ~ y` means that the nodes `x` and `y` are equal or adjacent, i.e. connected by a single edge or equal.
+
+The construct `x ~~ y` means that the nodes `x` and `y` are (properly) adjacent, i.e. connected by a single edge but not equal.
 
 The construct `x ~^a1-b1,a2-b2,...an-bn y` means that the graph distance of nodes `x` and `y` is within one of the ranges `ai,ai+1,...,bi`.
 A singleton range `ai-ai` can be replaced by `ai`, and `ai-` denotes an infinite range `ai,ai+1,...`.
