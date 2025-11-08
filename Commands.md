@@ -454,19 +454,7 @@ It displays the number of distinct compositions of each length.
 This command accepts the following optional arguments:
 * `filename = outfile` writes a list of unique compositions of CA into `outfile`.
 
-***
-
-```
-%find_automatic_conf name sft_name
-```
-attempts to find an automatic configuration (a generalization of automatic sequences) in the SFT `sft_name` and save it to the variable `name`.
-The SFT should be one-sided for each axis and have its forbidden patterns computed.
-The command is still experimental and may be very slow.
-
-This command accepts the following optional arguments:
-* `arity = [a1 .. ad]` specifies that the configuration should be automatic for the base **ai** for each axis **i**. The default is 2 for each axis.
-
-## Analysis of dynamical properties
+## Dynamical and combinatorial properties
 
 ```
 %minimum_density name p1 p2 ... p(d-1)
@@ -523,6 +511,18 @@ This command accepts the following optional arguments:
 %entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
 ```
 computes a lower bound for the topological entropy of the SFT `name` by enumerating patterns of shape **p1·s1 × p2·s2 × ... × pd·sd** that have a **p1 × p2 × ... × pd**-periodic border.
+
+***
+
+```
+%find_automatic_conf name sft_name
+```
+attempts to find an automatic configuration (a generalization of automatic sequences) in the SFT `sft_name` and save it to the variable `name`.
+The SFT should be one-sided for each axis and have its forbidden patterns computed.
+The command is still experimental and may be very slow.
+
+This command accepts the following optional arguments:
+* `arity = [a1 .. ad]` specifies that the configuration should be automatic for the base **ai** for each axis **i**. The default is 2 for each axis.
 
 ## Visualization
 
