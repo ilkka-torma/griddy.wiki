@@ -519,10 +519,13 @@ computes a lower bound for the topological entropy of the SFT `name` by enumerat
 ```
 attempts to find an automatic configuration (a generalization of automatic sequences) in the SFT `sft_name` and save it to the variable `name`.
 The SFT should be one-sided for each axis and have its forbidden patterns computed.
-The command is still experimental and may be very slow.
+The command is still experimental and easily gets stuck when the SFT has long-range dependencies.
 
 This command accepts the following optional arguments:
 * `arity = [a1 .. ad]` specifies that the configuration should be automatic for the base **ai** for each axis **i**. The default is 2 for each axis.
+* `extra_rad = r` specifies the additional radius that the algorithm should use in finding the configuration. Increasing this radius might prevent the algorithm from getting stuck.
+* `@verbose` prints status messages during the search.
+* `print_freq = n` prints a status message after every **n** rounds of searching (with `@verbose`).
 
 ## Visualization
 
@@ -549,7 +552,7 @@ This command accepts the following optional arguments:
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the shift space `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
 * `initial = name` initially fills the grid with the contents of the configuration `name`.
 
-### Assorted
+## Assorted
 
 ```
 %tile_box name side
