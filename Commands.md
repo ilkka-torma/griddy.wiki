@@ -518,6 +518,7 @@ computes a lower bound for the topological entropy of the SFT `name` by enumerat
 %find_automatic_conf name sft_name
 ```
 attempts to find an automatic configuration (a generalization of automatic sequences) in the SFT `sft_name` and save it to the variable `name`.
+This is done by iteratively constructing the lexicographically minimal configuration of the SFT and simultaneously learning its automatic structure using Angluin's L\* algorithm.
 The SFT should be one-sided for each axis and have its forbidden patterns computed.
 The command is still experimental and easily gets stuck when the SFT has long-range dependencies.
 
