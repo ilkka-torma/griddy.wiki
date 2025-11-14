@@ -266,7 +266,7 @@ This command accepts the following optional arguments:
 %block_map name t1; t2; ... tn
 ```
 specifies a block map with a given name on the full shift as a list of transitions.
-`%CA` is an alias for this command, which suggests that we are defining a cellular automaton (a block map with equal domain and codomain).
+`%CA` is an alias for this command, which suggests (but does not require) that we are defining a cellular automaton (a block map with equal domain and codomain).
 Each transition `ti` has the form
 ```
 r a formula
