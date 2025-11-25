@@ -518,13 +518,15 @@ computes a lower bound for the topological entropy of the SFT `name` by enumerat
 %find_automatic_conf name sft_name
 ```
 attempts to find an automatic configuration (a generalization of automatic sequences) in the SFT `sft_name` and save it to the variable `name`.
-This is done by iteratively constructing the lexicographically minimal configuration of the SFT and simultaneously learning its automatic structure using Angluin's L\* algorithm.
-The SFT should be one-sided for each axis and have its forbidden patterns computed.
-The command is still experimental and easily gets stuck when the SFT has long-range dependencies (the process that constructs the minimal configuration keeps backtracking because of an earlier bad choice).
+This is done by iteratively constructing the lexicographically minimal configuration of the SFT and simultaneously learning its automatic structure using either a modification of Gold's DFA synthesis algorithm or Angluin's L\* algorithm.
+The SFT should be one-sided for each axis.
+The command easily gets stuck when the SFT has long-range dependencies (the process that constructs the minimal configuration keeps backtracking because of an earlier bad choice).
 
 This command accepts the following optional arguments:
+* `mode = gold` uses Gold's algorithm, while `mode = angluin` uses Angluin's algorithm. Gold's algorithm is the default and seems to work better in practice.
 * `arity = [a1 .. ad]` specifies that the configuration should be automatic for the base **ai** for each axis **i**. The default is 2 for each axis.
 * `extra_rad = r` specifies the additional radius that the algorithm should use in finding the configuration. Increasing this radius might prevent the algorithm from getting stuck.
+* `buffer_rad = r` specifies the number of extra rows the algorithms should construct in the pattern before feeding its contents to the DFA inference algorithm.
 * `@verbose` prints status messages during the search.
 * `print_freq = n` prints a status message after every **n** rounds of searching (with `@verbose`).
 
