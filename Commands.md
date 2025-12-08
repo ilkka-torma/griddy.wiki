@@ -527,6 +527,8 @@ This command accepts the following optional arguments:
 * `arity = [a1 .. ad]` specifies that the configuration should be automatic for the base **ai** for each axis **i**. The default is 2 for each axis.
 * `extra_rad = r` specifies the additional radius that the algorithm should use in finding the configuration. Increasing this radius might prevent the algorithm from getting stuck.
 * `buffer_rad = r` specifies the number of extra rows the algorithms should construct in the pattern before feeding its contents to the DFA inference algorithm.
+* `backtrack_depth = d` specifies the maximum depth to which Gold's algorithm should backtrack; the default is 0, and increasing it beyond 1 makes the algorithm very slow.
+* `max_lookahead = m` specifies a maximum for the lookahead used to construct the pattern from which the algorithms learn. If this is not set and the SFT is even moderately complex, you may run out of memory. A conservative choice is 40.
 * `@verbose` prints status messages during the search.
 * `print_freq = n` prints a status message after every **n** rounds of searching (with `@verbose`).
 
