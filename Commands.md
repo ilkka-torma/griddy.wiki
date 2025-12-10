@@ -331,6 +331,18 @@ This command accepts the following optional arguments:
 * `time_axis = i` specifies that the time axis is inserted right after dimension **i** of the CA.
 * `@twosided` specifies that the time axis should be two-sided.
 
+***
+
+```
+%has_post_inverse ca
+```
+Checks whether the block map `ca` has post-inverse/retraction from its image, i.e. whether another block map of a certain radius
+can map every configuration in the image to some preimage.
+
+This command accepts the following optional arguments:
+* `radius = r` specifies that we look for a post-inverse of radius **r**.
+By default, radius 1 is considered.
+
 ## Basic properties of objects
 
 ```
