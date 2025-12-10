@@ -337,11 +337,14 @@ This command accepts the following optional arguments:
 %has_post_inverse ca
 ```
 Checks whether the block map `ca` has post-inverse/retraction from its image, i.e. whether another block map of a certain radius
-can map every configuration in the image to some preimage.
+can map every configuration in the image to some preimage. Note that for cellular automata on surjunctive groups, existence of a
+post-inverse is equivalent to injectivity.
 
 This command accepts the following optional arguments:
 * `radius = r` specifies that we look for a post-inverse of radius **r**.
 By default, radius 1 is considered.
+
+`%has_retraction` is an alias for this command.
 
 ## Basic properties of objects
 
