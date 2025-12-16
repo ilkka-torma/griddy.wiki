@@ -346,6 +346,14 @@ By default, radius 1 is considered.
 
 `%has_retraction` is an alias for this command.
 
+***
+
+```
+%restrict_codomain ca env_name
+```
+Restricts block map `ca` to a partial CA, by changing its codomain alphabet to that of environment `env_name`.
+For now, ONLY post inverse checking works (or is supposed to work) correctly for partial block maps.
+
 ## Basic properties of objects
 
 ```
