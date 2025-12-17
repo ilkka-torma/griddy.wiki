@@ -238,7 +238,28 @@ This command accepts the following optional arguments:
 %intersection name name1 name2 ... namen
 ```
 defines the SFT `name` as the intersection of the SFTs `namei`.
-The SFTs should be compatible, i.e. defined on the same environment.
+If the SFTs have identical environments, the semantics is exactly the set-theoretical intersection.
+The environments are allowed to differ, as long as the first SFT `name1` contains all nodes of the other SFTs, and for any given node they have identical alphabets.
+In this case the SFTs are implicitly extended to the environment of `name1` by adding unconstrained nodes.
+The resulting SFT `name` will have the same environment as `name1`.
+
+For example, consider the following script:
+```
+%nodes N1 N2
+%alphabet {N1 : [0 1] N2 : [0 1 2]}
+%sft X1 ACo o.N1 = 0 -> o.N2 = 0
+
+%nodes N1
+%alphabet [0 1]
+%sft X2 Ao o = 0 -> (o.(0,1) != 0 & o.(1,0) != 0)
+
+%intersection X3 X1 X2
+```
+We define a two-dimensional SFT `X1` with nodes `N1` and `N2` and different alphabets on them.
+The constraint is that if a cell has a `0` in node `N1`, then it must have a `0` in node `N2` as well.
+The SFT `X2` has only node `N1`, with the constraint that two `0`-symbols cannot be adjacent.
+The intersection `X3` has two nodes and both constraints: `0` in `N1` implies `0` in `N2` of the same cell, and adjacent cells cannot both have `0` in `N1`.
+
 All of the `namei` can also be one-dimensional sofic shifts, in which case `name` will be as well.
 
 ***
