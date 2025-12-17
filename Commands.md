@@ -180,6 +180,16 @@ This is convenient if the computation of the patterns takes a long time, so they
 ***
 
 ```
+%clopen name formula
+```
+defines a clopen set with the given name that contains all colorings that satisfy the given [first order formula](../First-order-formulas).
+The formula must begin with an unrestricted universal quantifier, which is interpreted as the origin.
+Support for clopen sets is very limited; should crash if you do unexpected things, but could also
+give unexpected results. Checking emptiness of intersection of clopen and SFT is supposed to work, at least.
+
+***
+
+```
 %sofic1D name sft_name
 ```
 converts the one-dimensional SFT `sft_name` into a one-dimensional sofic shift and stores it as `name`.
