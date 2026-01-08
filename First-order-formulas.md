@@ -3,7 +3,7 @@ This page described their syntax and semantics.
 
 ## Variables
 
-The variables of FO formulas can be any alphabetic words.
+The variables of FO formulas can contain alphanumeric symbols and underscores, and they must begin with a letter.
 They can hold nodes of the topology, _cells_ (meaning vectors of **Z^d**), symbols of the alphabet, or truth values.
 
 ## Addressing
