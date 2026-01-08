@@ -33,7 +33,7 @@ Griddy objects are classes of colorings of the nodes of the topology, or transfo
 %alphabet a1 a2 ... an
 ```
 specifies the alphabet.
-Each color can be an integer or a string of alphanumeric characters and underscores.
+Each color can be any string of alphanumeric characters and underscores.
 
 Distinct nodes can be given their own alphabets:
 ```
@@ -70,8 +70,8 @@ For example, `%dim 3` results in the topology with edges `ZZP`, `ZZN`, `ZPZ`, `Z
 %nodes r1 r2 ... rk
 ```
 specifies the set of representative nodes.
-Each node is a list of integers and/or strings of alphanumeric characters and underscores, separated by periods.
-For example, `a`, `0`, `the_node`, `a.0` and `this.is.node.0` are valid names of nodes.
+Each node is a list of strings of alphanumeric characters and underscores, separated by periods.
+For example, `a`, `0`, `01_a`, `the_node`, `a.0` and `this.is.node.0` are valid names of nodes.
 The periods organize the nodes into _tracks_, which can be nested.
 The above node `this.is.node.0` belongs to the tracks `this`, `this.is`, and `this.is.node`.
 
