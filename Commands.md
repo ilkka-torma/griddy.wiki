@@ -320,7 +320,7 @@ This command accepts the following optional arguments:
 ```
 %compose name bm1 bm2 ... bmn
 ```
-defines a block map with the given name as a composition of other block maps.
+defines a block map with the given name as a composition of other block maps: `name(x) = bmn( ... bm2(bm1(x)) ... )` for all `x`.
 
 ***
 
