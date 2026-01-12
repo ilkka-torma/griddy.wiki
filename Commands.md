@@ -610,6 +610,7 @@ This command accepts the following optional arguments:
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the shift space `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
 * `initial = name` initially fills the grid with the contents of the configuration `name`.
+* `hidden = [n1 n2 ... nk]` hides the nodes `ni` from view. These nodes will be deleted behind the scenes when their cells become empty, and reinserted in unknown state when other nodes are added to the cell. (This can be used to remove some clutter, or to investigate sofic projections.)
 
 ## Assorted
 
