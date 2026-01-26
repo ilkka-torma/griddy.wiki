@@ -3,7 +3,7 @@
 Griddy can be installed by simply cloning this repository.
 You will also need the following Python libraries, which can be installed via Pip.
 * [Frozendict](https://pypi.org/project/frozendict/)
-* [Parsy](https://pypi.org/project/parsy/)
+* [Lark](https://pypi.org/project/lark/)
 * [PuLP](https://pypi.org/project/PuLP/)
 * [Python-sat](https://pypi.org/project/python-sat/)
 * [Pygame](https://pypi.org/project/pygame/), [Pygame-GUI](https://pypi.org/project/pygame-gui/) and [NumPy](https://pypi.org/project/numpy/) (if you wish to run the visualizer)
