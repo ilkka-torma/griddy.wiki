@@ -43,6 +43,7 @@ specifies that each node `ni` has the alphabet `ai1 ai2 ... aik_i`.
 
 This command accepts the following optional arguments:
 * `default=[a1 ... an]` gives a default alphabet to all nodes not listed in the main argument.
+* `encoding=e` specifies the encoding of the symbols in SAT instances. The valid encodings are `unary` (one bit per symbol), `unary_minus_one` (the default; **n-1** bits for **n** symbols) and `test` (like `unary`, but with additional data used for internal tests).
 
 ***
 
