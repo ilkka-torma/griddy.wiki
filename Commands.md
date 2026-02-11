@@ -309,7 +309,7 @@ Each rule `ri` has the form
 ```
 r v expr
 ```
-where `r` is a representative node, `v` is a variable name denoting a cell on the domain side, and `expr` is an [expression evaluating to a symbol](../First-order-formulas) specifying the content of the node `r` in the image.
+where `r` is a representative node, `v` is a variable name denoting a cell on the domain side, and `expr` is an [expression evaluating to a symbol](../wiki/First-order-formulas) specifying the content of the node `r` in the image.
 If no representative nodes exist, `r` should be dropped.
 The expression may be a literal symbol, a node, an `if then else` or `switch` statement evaluating to a symbol, or (if the alphabet supports them) an arithmetic expression of such.
 If the expression contains a switch statement in which no case evaluates to true, then no image exists in such a situation (the block map is _partial_).
