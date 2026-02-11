@@ -145,7 +145,7 @@ Griddy supports the definition of _subshifts of finite type_ (SFTs) and _cellula
 ```
 %sft name formula
 ```
-defines an SFT with the given name that contains all colorings that satisfy the given [first order formula](../First-order-formulas).
+defines an SFT with the given name that contains all colorings that satisfy the given [first order formula](../wiki/First-order-formulas).
 The formula must begin with an unrestricted universal quantifier.
 
 ```
@@ -189,7 +189,7 @@ This is convenient if the computation of the patterns takes a long time, so they
 ```
 %clopen name formula
 ```
-defines a clopen set with the given name that contains all colorings that satisfy the given [first order formula](../First-order-formulas).
+defines a clopen set with the given name that contains all colorings that satisfy the given [first order formula](../wiki/First-order-formulas).
 The formula must begin with an unrestricted universal quantifier, which is interpreted as the origin.
 Support for clopen sets is very limited; should crash if you do unexpected things, but could also
 give unexpected results. Checking emptiness of intersection of clopen and SFT is supposed to work, at least.
