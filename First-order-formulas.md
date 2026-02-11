@@ -29,6 +29,9 @@ If both are symbols of the alphabet, then `x = y` means that they are the same s
 If either is a node, it is replaced by the symbol it contains.
 Thus, if `x` is a node and `a` a symbol, `x = a` means that node `x` has the symbol `a`, and if `y` is another node, then `x = y` means that they have the same symbol (but may be distinct nodes).
 
+In either argument of `=` one can use the `if then else` and `switch` constructs (see below), as well as any binary operations that are defined for the alphabet.
+These can be nested arbitrarily: for example, `a = 2*(if a.(0,1)=0 then a*a.(1,0) else 1)` is a valid expression.
+
 The construct `x @ y` means that the nodes `x` and `y` are equal, i.e. the same node.
 
 The construct `x ~ y` means that the nodes `x` and `y` are equal or adjacent, i.e. connected by a single edge or equal.
@@ -49,6 +52,9 @@ Griddy supports the following logical connectives, listed in order of precedence
 * Disjunction: `p | q` is true iff `p` or `q` is true.
 * Equivalence: `p <-> q` is true iff `p` and `q` are both true or both false.
 * Implication: `p -> q` is true iff `p` is false or `q` is true.
+
+The construct `if p then q else r` evaluates to `q` if `p` is true, and to `r` if `p` is false.
+The construct `switch p1 : q1; p2 : q2; ... pn : qn` enforces at least one of the `pi` to be true, and evaluates to the first `qi` such that `pi` is true.
 
 Parentheses `()` can be used for grouping.
 
