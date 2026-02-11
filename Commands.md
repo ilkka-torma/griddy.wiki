@@ -41,6 +41,12 @@ Distinct nodes can be given their own alphabets:
 ```
 specifies that each node `ni` has the alphabet `ai1 ai2 ... aik_i`.
 
+The integers modulo **m** can be defined with
+```
+%alphabet Zm
+```
+which also enables one to use the modulo-**m** binary operations `+`, `-` and `*` in expressions.
+
 This command accepts the following optional arguments:
 * `default=[a1 ... an]` gives a default alphabet to all nodes not listed in the main argument.
 * `encoding=e` specifies the encoding of the symbols in SAT instances. The valid encodings are `unary` (one bit per symbol), `unary_minus_one` (the default; **n-1** bits for **n** symbols) and `test` (like `unary`, but with additional data used for internal tests).
@@ -295,26 +301,28 @@ This command accepts the following optional arguments:
 ***
 
 ```
-%block_map name t1; t2; ... tn
+%block_map name r1; r2; ...; rk
 ```
-specifies a block map with a given name on the full shift as a list of transitions.
+specifies a block map with a given name on the full shift with one rule per node on the codomain side.
 `%CA` is an alias for this command, which suggests (but does not require) that we are defining a cellular automaton (a block map with equal domain and codomain).
-Each transition `ti` has the form
+Each rule `ri` has the form
 ```
-r a formula
+r v expr
 ```
-where `r` is a representative node, `a` is a symbol of the alphabet, and `formula` is a [first order formula](../First-order-formulas) specifying the condition for the node `r` to assume the symbol `a` on the next time step.
+where `r` is a representative node, `v` is a variable name denoting a cell on the domain side, and `expr` is an [expression evaluating to a symbol](../First-order-formulas) specifying the content of the node `r` in the image.
 If no representative nodes exist, `r` should be dropped.
-The formula should begin with an unrestricted universal quantifier.
-If several formulas for a representative node `r` evaluate to true, the one that occurs earliest in the list is used.
-If no formulas evaluate to true, a default symbol is used.
-It is the first symbol in the alphabet of this node that is not used in a rule, or the first symbol if they all are used in at least one rule.
+The expression may be a literal symbol, a node, an `if then else` or `switch` statement evaluating to a symbol, or (if the alphabet supports them) an arithmetic expression of such.
+If the expression contains a switch statement in which no case evaluates to true, then no image exists in such a situation (the block map is _partial_).
+
+As an example, the following command defines a CA on **{0,1}^(Z^2)** in which each node retains its value if its north neighbor is **0**, and becomes the sum of itself and its east and west neighbors otherwise.
+```
+%alphabet Z2
+%CA f o if o.up = 0 then o else o.lt + o + o.rt
+```
 
 This command accepts the following optional arguments:
 * `domain=env_name` specifies the environment of the domain of the block map. It should have been saved previously with `%save_environment`. If the domain is not specified, the current environment is used.
 * `codomain=env_name` specifies the codomain with the same semantics.
-* `@check_overlaps` checks whether the given rules contain overlaps, throwing an error if they do.
-* `@ignore_overlaps` asserts that the rules do not contain overlaps. If they really don't, this may make computations with the block map more efficient. If they do, this option results in undefined behavior.
 
 ***
 
