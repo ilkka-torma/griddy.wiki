@@ -551,8 +551,14 @@ The syntax for this is
 ```
 
 This command accepts the following optional arguments:
-* `@show_rules` displays the computed discharging rules at the end of the computation.
 * `radius = r` uses an additional radius to determine the validity of local patterns.
+* `@show_rules` displays the computed discharging rules at the end of the computation.
+* `@simplify` attempts to iteratively simplify the rules, decreasing their number and neighborhood size.
+* `max_split = n` specifies the maximum number of rules to "split" during simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase.
+* `num_split = n` specifies the maximum number of pieces each rule is split into during simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase and the simplification may not be optimal.
+* `@rationalize` attempts to convert the final rules into rational numbers and verifies the result, eliminating floating-point inaccuracies.
+* `save_constr = f` saves the initial constraints into the file `f.output`.
+* `load_constr = f` loads the initial constraints from `f.output`. This is useful for experimenting with the simplification options.
 * `@verbose` prints additional information along the computation.
 * `print_freq = n` controls the frequency of printing info if `@verbose` is used.
 * `expect = x`, used for internal testing.
