@@ -543,7 +543,7 @@ This command accepts the following optional arguments:
 computes a lower bound for the density of a configuration in the SFT `name`.
 It performs an automated discharging argument, in which charge is transferred along the vectors `vi` based on the contents of the neighborhood `{c1, c2, ..., cm}`.
 The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology, i.e. vectors `(x1, ..., xd; r)` if representative nodes exist, or `(x1, ..., xd)` if not.
-The discharging argument is represented as a solution to a linear program, which is fed to an LP solver.
+The discharging argument is represented as a solution to a linear program, which is fed to an LP solver (see [Stolee 2014](https://arxiv.org/abs/1409.5922)).
 
 It is possible to give multiple vectors+neighborhood pairs, essentially forcing the solver to implement a sum of multiple independent discharge functions.
 The syntax for this is
