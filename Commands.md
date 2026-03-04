@@ -543,6 +543,7 @@ This command accepts the following optional arguments:
 computes a lower bound for the density of a configuration in the SFT `name`.
 It performs an automated discharging argument, in which charge is transferred along the vectors `vi` based on the contents of the neighborhood `{c1, c2, ..., cm}`.
 The `vi` should be vectors of **Z^d** and the `ci` should be nodes of the topology, i.e. vectors `(x1, ..., xd; r)` if representative nodes exist, or `(x1, ..., xd)` if not.
+The discharging argument is represented as a solution to a linear program, which is fed to an LP solver.
 
 It is possible to give multiple vectors+neighborhood pairs, essentially forcing the solver to implement a sum of multiple independent discharge functions.
 The syntax for this is
@@ -553,15 +554,23 @@ The syntax for this is
 This command accepts the following optional arguments:
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 * `@show_rules` displays the computed discharging rules at the end of the computation.
-* `@simplify` attempts to iteratively simplify the rules, decreasing their number and neighborhood size.
-* `max_split = n` specifies the maximum number of rules to "split" during simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase.
+* `save_rules = f` saves the computed rules into the file `f.output`.
+* `@add_singletons` adds to the specification all pairs **[vij]; [cik]** from the original specification.
+* `@simplify` attempts to iteratively simplify the rules, decreasing their number and neighborhood size. For each existing rule, a set of new rules with smaller neighborhoods is added, after which we attempt to remove as many of the original rules as possible.
+* `simp_mode = mode` sets the simplification mode. `minimize` is the default: we set up a linear program that tries to minimize the contribution of the original rules. `recompute` will instead remove the original rules and check if the same lower bound can be reached without them. If `recompute` fails, we switch to `minimize` and try again.
+* `max_split = n` specifies the maximum number of rules to split during each round of simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase.
 * `num_split = n` specifies the maximum number of pieces each rule is split into during simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase and the simplification may not be optimal.
+* `@trim_rules` attempts to decrease the number of rules after each simplification round. This is more relevant with `simp_mode = minimize`.
+* `@trim_final_rules` attempts to only trim the number of rules after simplification.
+* `trim_mode = mode` sets the trim mode, with the same options as in `simp_mode`.
 * `@rationalize` attempts to convert the final rules into rational numbers and verifies the result, eliminating floating-point inaccuracies.
 * `save_constr = f` saves the initial constraints into the file `f.output`.
 * `load_constr = f` loads the initial constraints from `f.output`. This is useful for experimenting with the simplification options.
 * `@verbose` prints additional information along the computation.
 * `print_freq = n` controls the frequency of printing info if `@verbose` is used.
 * `expect = x`, used for internal testing.
+
+Note that this command has a very large number of options. Some of them can make the computations much more time- and memory-efficient (even transform an infeasible problem into a feasible one), while others have the opposite effect, and it is difficult to predict which one will happen.
 
 ***
 
