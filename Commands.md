@@ -629,7 +629,7 @@ Execution of the script resumes when the user closes the window.
 This command accepts the following optional arguments:
 * `x_size=a` and `y_size=b` specify the size of the grid. The default is 10-by-10.
 * `@x_periodic` and `@y_periodic` specify that the grid should wrap around in the x- or y-direction.
-* `node_offsets = {n1:[x1 y1] ... nk:[xk yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. The built-in topologies specify their own default offsets.
+* `node_offsets = {n1:[x1 y1] ... nk:[xk yk]}` speficies the offsets of the nodes. The coordinates should be rational and between 0 and 1. You must specify the offsets of *every* node if you provide this argument (for structured nodes, use the dot notation and list all bottom level nodes). The built-in topologies specify their own default offsets.
 * `gridmoves = [[x1 y1] [x2 y2]]` specifies vectors corresponding to the x- and y-axes of the topology.
 * `pictures = {n1:[f11 ... fip_i] ... nk:[fk1 ... fkp_k]}` specifies image files to be used in place of the names of the alphabet symbols (given per node).
 * `topology = env_name` sets the topology that is used to draw the edges. By default, the topology of the shift space `name` is used. If specified, `env_name` should have been previously saved with `%save_environment`.
