@@ -552,7 +552,7 @@ The syntax for this is
 ```
 
 This command accepts the following optional arguments:
-* `solver = s` specifies the LP solver. The available solvers are `CBC` (the [precompiled cbc solver of PuLP](https://coin-or.github.io/pulp/technical/solvers.html#pulp.apis.PULP_CBC_CMD) using the simplex method; this is the default), `GLPK` (the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) solver using the simplex method), and `HiGHS` (the [HiGHS solver](https://highs.dev/) using the interior point method). GLPK and HiGHS need to be installed separately of Griddy.
+* `solver = s` specifies the LP solver. The available solvers are `CBC` (the [precompiled cbc solver of PuLP](https://coin-or.github.io/pulp/technical/solvers.html#pulp.apis.PULP_CBC_CMD) using the simplex method; this is the default), `GLPK` (the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) solver using the simplex method), and `HiGHS` (the [HiGHS solver](https://highs.dev/) using the interior point method). GLPK and HiGHS need to be installed separately of Griddy. Any solver supported by [PuLP](https://coin-or.github.io/pulp/index.html) can be added by modifying the `SOLVER_DICTS` parameter in `src/griddy/density_linear_program.py`.
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 * `@show_rules` displays the computed discharging rules at the end of the computation.
 * `load_rules = f` loads the discharging rules from `f.output` instead of computing them. This is useful for resuming a killed simplification process, possibly with different parameters.
