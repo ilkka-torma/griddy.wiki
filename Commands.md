@@ -552,25 +552,35 @@ The syntax for this is
 ```
 
 This command accepts the following optional arguments:
+* `solver = s` specifies the LP solver. The available solvers are `CBC` (the [precompiled cbc solver of PuLP](https://coin-or.github.io/pulp/technical/solvers.html#pulp.apis.PULP_CBC_CMD) using the simplex method; this is the default), `GLPK` (the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) solver using the simplex method), and `HiGHS` (the [HiGHS solver](https://highs.dev/) using the interior point method). GLPK and HiGHS need to be installed separately of Griddy.
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 * `@show_rules` displays the computed discharging rules at the end of the computation.
-* `save_rules = f` saves the computed rules into the file `f.output`.
+* `load_rules = f` loads the discharging rules from `f.output` instead of computing them. This is useful for resuming a killed simplification process, possibly with different parameters.
+* `save_rules = f` saves the computed rules into the file `f.output`. This also happens after each round of simplification.
 * `@add_singletons` adds to the specification all pairs **[vij]; [cik]** from the original specification.
 * `@simplify` attempts to iteratively simplify the rules, decreasing their number and neighborhood size. For each existing rule, a set of new rules with smaller neighborhoods is added, after which we attempt to remove as many of the original rules as possible.
 * `simp_mode = mode` sets the simplification mode. `minimize` is the default: we set up a linear program that tries to minimize the contribution of the original rules. `recompute` will instead remove the original rules and check if the same lower bound can be reached without them. If `recompute` fails, we switch to `minimize` and try again.
 * `max_split = n` specifies the maximum number of rules to split during each round of simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase.
+* `max_split_simp = n` and `max_split_trim = n` specify separate values for simplification and trimming steps.
 * `num_split = n` specifies the maximum number of pieces each rule is split into during simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase and the simplification may not be optimal.
+* `@minimize_all`, when used with `simp_mode = minimize`, attempts to minimize the sum of _all_ rules instead of just the original ones. This may speed up the computations.
 * `@trim_rules` attempts to decrease the number of rules after each simplification round. This is more relevant with `simp_mode = minimize`.
 * `@trim_final_rules` attempts to only trim the number of rules after simplification.
 * `trim_mode = mode` sets the trim mode, with the same options as in `simp_mode`.
 * `@rationalize` attempts to convert the final rules into rational numbers and verifies the result, eliminating floating-point inaccuracies.
+* `@rationalize_intermediates` attempts to rationalize at each step of simplification.
+* `@check_intermediates` checks the validity of the rules after each round of simplification.
 * `save_constr = f` saves the initial constraints into the file `f.output`.
 * `load_constr = f` loads the initial constraints from `f.output`. This is useful for experimenting with the simplification options.
 * `@verbose` prints additional information along the computation.
 * `print_freq = n` controls the frequency of printing info if `@verbose` is used.
 * `expect = x`, used for internal testing.
 
-Note that this command has a very large number of options. Some of them can make the computations much more time- and memory-efficient (even transform an infeasible problem into a feasible one), while others have the opposite effect, and it is difficult to predict which one will happen.
+Note that this command has a very large number of options. Some of them can make the computations much more time- and memory-efficient (even transform an infeasible problem into a feasible one), while others have the opposite effect, and it is difficult to predict which one will happen. A positive `radius` is always recommended when feasible, as is `@verbose`. For difficult problems we tentatively recommend the following options:
+
+1. To compute an inexact floating-point bound, use `solver=HiGHS` OR `@add_singletons`.
+2. To compute an exact rational bound, use only `@rationalize`. If rationalization fails, just try again or add `solver=GLPK`.
+3. To compute an exact rational bound and a simplified rule, use `solver=HiGHS @simplify @rationalize_intermediates @trim_rules @minimize_all max_split=150 save_constr=FILENAME1 save_rules=FILENAME2`. To restart a killed computation, add `load_constr=FILENAME1 load_rules=FILENAME2`. If the HiGHS solver is not available, you can try `@add_singletons` instead.
 
 ***
 
