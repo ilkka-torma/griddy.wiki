@@ -167,6 +167,29 @@ This command accepts the following optional arguments:
 ***
 
 ```
+%polyomino_sft name label1 tile1; label2 tile2; ... labeln tilen
+```
+defines an SFT named `name` consisting of all exact tilings of the set of nodes by translates of the given tiles.
+Each tile is a list of nodes: plain vectors `(x1, x2, ..., xd)` if there are no named representative nodes, and node vectors `(x1, x2, ..., xd; r)` if there are.
+The tile is represented by the symbol `labeli` at the first vector in the list and the default symbol `0` on the remaining vectors.
+The alphabet of each representative node `r` of the SFT consists of `0` and each `labeli` such that the first vector of `tilei` has representative node `r`.
+
+For example, the two-dimensional SFT of _domino tilings_ can be defined as
+```
+%polyomino_sft domino
+H (0,0) (1,0);
+V (0,0) (0,1)
+```
+and it consists of all configurations **c** over **{0, H, V}** such that the sets **{(x,y), (x+1,y)}** where **c(x,y) = H** and **{(x,y), (x,y+1)}** where **c(x,y) = V** form a partition of **Z^2**.
+
+This command accepts the following optional arguments:
+* `null = N` uses the name `N` for the default symbol instead of `0`.
+* `encoding = e` sets the encoding for the alphabet, with the same semantics as in `%alphabet`.
+* `onesided = [d1 ... dk]` has the same semantics as in `%sft`.
+
+***
+
+```
 %compute_forbidden_patterns name
 ```
 computes a set of forbidden patterns for the SFT `name` and stores them for later use.
