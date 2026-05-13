@@ -98,6 +98,7 @@ Local substitutions can be nested, with the innermost substitution overriding an
 Griddy supports counting, basic integer arithmetic and numeric comparison.
 A _numeric formula_ is a formula that evaluates to an integer instead of a truth value.
 An integer literal is a numeric formula, and `dist a b` is a numeric formula evaluating to the graph distance between the nodes `a` and `b`.
+Sometimes the parser mistakes an integer literal as an element of the alphabet; in this case one can prepend `#` to the literal to force parsing as a number.
 
 The construct `#[F1 F2 ... Fn]`, where each `Fi` is a formula, counts the number of true formulas in the list.
 For example, `#[a=1 b=1 c=1 d=1]` counts the number of nodes among `a b c d` that have the symbol `1`.
