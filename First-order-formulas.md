@@ -86,13 +86,6 @@ Neighborhoods, balls and spheres can be modified by `o` (to exclude `n` itself),
 
 Sets can be combined: `s1 * s2` is intersection, `s1 + s2` is union, `s1 - s2` is set difference, and `s1 <> s2` is symmetric difference.
 
-## Local definitions
-
-The construct `let f a1 a2 ... an := p in q` is a local definition of an auxiliary predicate `f`.
-The formula is true if `q` is true after the following operation: for each occurrence of `f x1 x2 ... xn` in `q`, replace each `ai` in formula `f` with the corresponding value `xi`, and then replace the occurrence in `q` with the result.
-The items `xi` can be variables, literal symbols or entire subformulas (in which case the local variable `ai` holds its truth value).
-The formula `p` can refer to any variables whose scope includes the local definition.
-
 ## Local substitutions
 
 The construct `subst n1 := v1 n2 := v2 ... nk := vk in p`, where each `ni` is a node and each `vi` is a symbol, is a local substitution.
@@ -113,9 +106,26 @@ The syntax for the restriction is the same as with the logical quantifiers.
 If `n` is a node, then `#n` is the number corresponding to a symbol at that node.
 It also forces the symbol to actually be a number; for example, if the alphabet of `n` is `0 1 3 a b`, then using `#n` restricts it to the subset `0 1 3`.
 
-Numeric variables can be defined locally with `letnum n := NF in LF`.
-Here, the value of the numeric formula `NF` is assigned to `n`, which is accessible in the logical formula `LF`.
-
 If `k` and `n` are numeric formulas, then so are `k + n` and `k * n` with the obvious semantics, as is `abs k`, the absolute value of `k`.
 
 Numerical formulas can be compared using `==` for equality, `/=` for inequality, and `<=`, `<`, `>=`, `>` for ordering.
+
+## Local definitions
+
+The construct `let v := p in q` is a local definition of an auxiliary variable `v`.
+It evaluates to the expression `q` in which every occurrence of `v` has been replaced by `p`.
+The formula `p` can refer to any variables whose scope includes the local definition.
+The result `q` can be either a logical formula, a numeric formula or a node expression.
+
+If `q` is a logical formula, then `v` can also be a _predicate_ `f a1 a2 ... an` with `n` arguments.
+The predicate can be called in `q` as `f x1 x2 ... xn` where each `xi` is a variable, literal or subformula.
+
+Local definitions can be nested: the constructs
+```
+let v1 := p1; v2 := p2; ...; vn := pn in q
+let v1 := p1 in let v2 := p2 in ... let vn := pn in q
+```
+have exactly the same meaning.
+
+For example, the expression `let x = o.rt in x=1 | x=2` means that the node `o.rt` has value either `1` or `2`.
+The expression `let f a b := a = b | a.rt = b in f o 0 & f o.up 1` means the following: one of the nodes `o` and `o.rt` has value `0`, and one of the nodes `o.up` and `o.up.rt` has value `1`.
