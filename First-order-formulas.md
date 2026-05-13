@@ -127,5 +127,5 @@ let v1 := p1 in let v2 := p2 in ... let vn := pn in q
 ```
 have exactly the same meaning.
 
-For example, the expression `let x = o.rt in x=1 | x=2` means that the node `o.rt` has value either `1` or `2`.
+For example, the expression `let x := o.rt in x=1 | x=2` means that the node `o.rt` has value either `1` or `2`.
 The expression `let f a b := a = b | a.rt = b in f o 0 & f o.up 1` means the following: one of the nodes `o` and `o.rt` has value `0`, and one of the nodes `o.up` and `o.up.rt` has value `1`.
