@@ -6,7 +6,7 @@ You will also need the following Python libraries, which can be installed via Pi
 * [Lark](https://pypi.org/project/lark/)
 * [PuLP](https://pypi.org/project/PuLP/)
 * [Python-sat](https://pypi.org/project/python-sat/)
-* [Pygame](https://pypi.org/project/pygame/), [Pygame-GUI](https://pypi.org/project/pygame-gui/) and [NumPy](https://pypi.org/project/numpy/) (if you wish to run the visualizer)
+* [Pygame-ce](https://pypi.org/project/pygame-ce/), [Pygame-GUI](https://pypi.org/project/pygame-gui/) and [NumPy](https://pypi.org/project/numpy/) (if you wish to run the visualizer)
 
 The repository contains two script files, `pip-installs.bat` for Windows and `pip-installs.sh` for Linux, which automatically install these.
 The latter script can be invoked with `-t` to avoid installing the packages specific to the visualizer.
