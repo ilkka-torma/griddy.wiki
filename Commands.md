@@ -442,21 +442,6 @@ This command accepts the following optional arguments:
 ***
 
 ```
-%has_post_inverse ca
-```
-Checks whether the block map `ca` has post-inverse/retraction from its image, i.e. whether another block map of a certain radius
-can map every configuration in the image to some preimage. Note that for cellular automata on surjunctive groups, existence of a
-post-inverse is equivalent to injectivity.
-
-This command accepts the following optional arguments:
-* `radius = r` specifies that we look for a post-inverse of radius **r**.
-By default, radius 1 is considered.
-
-`%has_retraction` is an alias for this command.
-
-***
-
-```
 %restrict_codomain ca env_name
 ```
 Restricts block map `ca` to a partial CA, by changing its codomain alphabet to that of environment `env_name`.
@@ -588,10 +573,25 @@ This command accepts the following optional arguments:
 ## Dynamical and combinatorial properties
 
 ```
+%has_post_inverse ca
+```
+Checks whether the block map `ca` has post-inverse/retraction from its image, i.e. whether another block map of a certain radius
+can map every configuration in the image to some preimage. Note that for cellular automata on surjunctive groups, existence of a
+post-inverse is equivalent to injectivity.
+
+This command accepts the following optional arguments:
+* `radius = r` specifies that we look for a post-inverse of radius **r**.
+By default, radius 1 is considered.
+
+`%has_retraction` is an alias for this command.
+
+***
+
+```
 %minimum_density name p1 p2 ... p(d-1)
 ```
 computes the minimum density of the SFT `name` restricted to configurations that are `pi`-periodic for each `i`, and displays a minimum-density configuration as well.
-The SFT should have forbidden patterns.
+The SFT should have its forbidden patterns computed.
 The given period vectors should span a **(d-1)**-dimensional subspace of **R^d**.
 
 This command accepts the following optional arguments:
@@ -635,7 +635,12 @@ This command accepts the following optional arguments:
 * `@show_rules` displays the computed discharging rules at the end of the computation.
 * `load_rules = f` loads the discharging rules from `f.output` instead of computing them. This is useful for resuming a killed simplification process, possibly with different parameters.
 * `save_rules = f` saves the computed rules into the file `f.output`. This also happens after each round of simplification.
-* `@add_singletons` adds to the specification all pairs **[vij]; [cik]** from the original specification.
+* `refine = n` iteratively refines the discharging rules by extending the neighborhoods of `n` rules by a single node at a time. Each time the lower bound improves, it is checked for exactness by searching for a periodic configuration with the same density. If one is found, the process stops.
+* `known_lb = q1` and `known_ub = q2` state that the rational numbers `q1` and `q2` are known lower and upper bounds for the minimum density, respectively. This allows `refine` to skip some unnecessary computations.
+* `forb_radius = r` sets the radius for computing forbidden patterns for auxiliary SFTs with `refine`. The default is 0, but we recommend a positive value, such as 3 or 4.
+* `extra_threads = n` sets the number of additional threads used for `refine` computations. The default is 0.
+* `extension_order = x` determines in which order new nodes are added to neighborhoods of rules with `refine`. The default is `topology`, a breadth-first order based on the edges of the SFT's topology. Other options are `env_topology` (breadth-first order of the environment's topology), `[topology e]` (breadth-first order of the topology of saved environment `e`), and `hypercube` (order of cells by max-norm).
+* `opt_conf = name` saves the optimum-density configuration found by the `refine` process into the variable `name`.
 * `@simplify` attempts to iteratively simplify the rules, decreasing their number and neighborhood size. For each existing rule, a set of new rules with smaller neighborhoods is added, after which we attempt to remove as many of the original rules as possible.
 * `simp_mode = mode` sets the simplification mode. `minimize` is the default: we set up a linear program that tries to minimize the contribution of the original rules. `recompute` will instead remove the original rules and check if the same lower bound can be reached without them. If `recompute` fails, we switch to `minimize` and try again.
 * `max_split = n` specifies the maximum number of rules to split during each round of simplification. The default is no limit. If the LP solver fails during simplification, consider setting this to a finite value to decrease the number of variables; the tradeoff is that the number of iterations will increase.
@@ -647,6 +652,7 @@ This command accepts the following optional arguments:
 * `trim_mode = mode` sets the trim mode, with the same options as in `simp_mode`.
 * `@rationalize` attempts to convert the final rules into rational numbers and verifies the result, eliminating floating-point inaccuracies.
 * `@rationalize_intermediates` attempts to rationalize at each step of simplification.
+* `forbid_excess = name` produces the SFT in which the computed rules produce no excess charge in any node, and saves it to the variable `name`. This SFT is empty if and only if the computed bound is tight. This option should only be used with `@rationalize` due to floating-point inaccuracies.
 * `@check_intermediates` checks the validity of the rules after each round of simplification.
 * `save_constr = f` saves the initial constraints into the file `f.output`.
 * `load_constr = f` loads the initial constraints from `f.output`. This is useful for experimenting with the simplification options.
@@ -659,6 +665,7 @@ Note that this command has a very large number of options. Some of them can make
 1. To compute an inexact floating-point bound, use `solver=HiGHS_ipx`.
 2. To compute an exact rational bound, use only `@rationalize`. If rationalization fails, just try again and/or add `solver=HiGHS_simplex`. Use `save_constr=FILENAME` on the first run and `load_constr=FILENAME` on subsequent runs to avoid recomputing the constraints.
 3. To compute an exact rational bound and a simplified rule, use `solver=HiGHS @simplify @rationalize_intermediates @trim_rules @minimize_all max_split=150 save_constr=FILENAME1 save_rules=FILENAME2`. To restart a killed computation, add `load_constr=FILENAME1 load_rules=FILENAME2`. If the HiGHS solver is not available, you can try `@add_singletons` instead.
+4. With `refine = n`, the process can be started _ex nihilo_, with each rule having an empty neighborhood. Computation processes iteratively towards finding the optimum density or exhausting available memory, whichever happens first.
 
 ***
 
@@ -677,6 +684,23 @@ This command accepts the following optional arguments:
 %entropy_lower_bound name p1 p2 ... pd; s1 s2 ... sd
 ```
 computes a lower bound for the topological entropy of the SFT `name` by enumerating patterns of shape **p1·s1 × p2·s2 × ... × pd·sd** that have a **p1 × p2 × ... × pd**-periodic border.
+
+***
+
+```
+%find_periodic_conf name sft_name v1 v2 ... v(d-1)
+```
+attempts to find a configuration in the SFT `sft_name` that is `vi`-periodic for each `i` and save it to the variable `name`.
+If no such configuration exists, a message stating this is printed and the variable is untouched; given unlimited memory, this command always terminates.
+The number of period vectors should be one less than the dimension, and they should be linearly independent.
+The SFT should have its forbidden patterns computed.
+
+This command accepts the following optional arguments:
+* `@verbose` prints additional information along the computation.
+* `print_freq = n` sets the frequency of printing said additional information.
+* `threads = n` uses `n` parallel processes (the default is one).
+* `chunk_size = n` sets the amount of data sent between processes at a time (the default is 200).
+* `expect = x` is used for internal tests.
 
 ***
 
