@@ -628,8 +628,16 @@ rk vk1 vk2 ... vkn_k; ck1 ck2 ... ckm_k
 ```
 Here the `vi` and `ci` should be nodes of the topology, i.e. vectors `(x1, ..., xd; r)`.
 
-This command accepts the following optional arguments:
-* `solver = s` specifies the LP solver. The available solvers are `CBC` (the [precompiled cbc solver of PuLP](https://coin-or.github.io/pulp/technical/solvers.html#pulp.apis.PULP_CBC_CMD) using the simplex method; this is the default), `GLPK` (the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) solver using the simplex method), `HiGHS_ipx` (the [HiGHS solver](https://highs.dev/) using the interior point method) and `HiGHS_simplex` (the HiGHS solver using the simplex method). GLPK and HiGHS need to be installed separately of Griddy. Any solver supported by [PuLP](https://coin-or.github.io/pulp/index.html) can be added by modifying the `SOLVER_DICTS` parameter in `src/griddy/density_linear_program.py`.
+This command accepts a lot of optional arguments.
+First, `solver = s` specifies the LP solver. The available solvers are:
+* `CBC`, the [precompiled cbc solver of PuLP 3](https://coin-or.github.io/pulp/technical/solvers.html#pulp.apis.PULP_CBC_CMD) using the simplex method; this is the default;
+* `GLPK`, the [GNU Linear Programming Kit](https://www.gnu.org/software/glpk/) solver using the simplex method;
+* `HiGHS_ipx`, the [HiGHS solver](https://highs.dev/) using the interior point method;
+* `HiGHS_simplex`, the HiGHS solver using the simplex method;
+* `SCIP`, the [SCIP optimization suite](https://www.scipopt.org/) using whichever default solver one has installed for it; and
+* `SoPlex_exact`, the [SoPlex solver](https://soplex.zib.de/) using exact rational arithmetic.
+
+The solvers need to be installed separately of Griddy. In particular, SoPlex needs to be compiled with GMP support (see [instructions](https://soplex.zib.de/doc/html/EXACT.php)) and visible in PATH. Any solver supported by [PuLP](https://coin-or.github.io/pulp/index.html) can be added by modifying the `SOLVER_DICTS` parameter in `src/griddy/density_linear_program.py`.
 * `symmetries = [a1 a2 ... an]` specifies that the rules should by invariant under the given affine automorphisms. They must generate a finite group.
 * `radius = r` uses an additional radius to determine the validity of local patterns.
 * `@show_rules` displays the computed discharging rules at the end of the computation.
@@ -663,8 +671,8 @@ This command accepts the following optional arguments:
 Note that this command has a very large number of options. Some of them can make the computations much more time- and memory-efficient (even transform an infeasible problem into a feasible one), while others have the opposite effect, and it is difficult to predict which one will happen. A positive `radius` is always recommended when feasible (expect if one knows it would make no difference), as is `@verbose` and a set of symmetries. For difficult problems we tentatively recommend the following options:
 
 1. To compute an inexact floating-point bound, use `solver=HiGHS_ipx`.
-2. To compute an exact rational bound, use only `@rationalize`. If rationalization fails, just try again and/or add `solver=HiGHS_simplex`. Use `save_constr=FILENAME` on the first run and `load_constr=FILENAME` on subsequent runs to avoid recomputing the constraints.
-3. To compute an exact rational bound and a simplified rule, use `solver=HiGHS @simplify @rationalize_intermediates @trim_rules @minimize_all max_split=150 save_constr=FILENAME1 save_rules=FILENAME2`. To restart a killed computation, add `load_constr=FILENAME1 load_rules=FILENAME2`. If the HiGHS solver is not available, you can try `@add_singletons` instead.
+2. To compute an exact rational bound, use `solver=SoPlex_exact`. If SoPlex is not available, use `solver=HiGHS_ipx` and `@rationalize`. If rationalization fails, just try again and/or add `solver=HiGHS_simplex`. Use `save_constr=FILENAME` on the first run and `load_constr=FILENAME` on subsequent runs to avoid recomputing the constraints.
+3. To compute an exact rational bound and a simplified rule, use `solver=SoPlex_exact @simplify @trim_rules @minimize_all max_split=150 save_constr=FILENAME1 save_rules=FILENAME2`. If SoPlex is not available, replace it with `solver=HiGHS_ipx @rationalize_intermediates`. To restart a killed computation, add `load_constr=FILENAME1 load_rules=FILENAME2`. If the HiGHS solver is not available, you can try `@add_singletons` instead.
 4. With `refine = n`, the process can be started _ex nihilo_, with each rule having an empty neighborhood. Computation processes iteratively towards finding the optimum density or exhausting available memory, whichever happens first.
 
 ***
